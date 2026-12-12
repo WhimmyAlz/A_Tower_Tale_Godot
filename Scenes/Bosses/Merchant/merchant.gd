@@ -10,11 +10,11 @@ var entered
 
 @onready var animation = $MerchantSprite
 
-@export var Boss_bar_name = "EL TRUT"
+@export var Boss_bar_name = "Merchant"
 func init_boss_bar():
 	boss_bar = boss_bar_preload.instantiate()
 	boss_bar.visible = false
-	boss_bar.update_name("[b]%s[/b]" % Boss_bar_name)
+	boss_bar.update_name(Boss_bar_name)
 	get_tree().current_scene.get_node("UI Containers").get_node("boss_hp_container").add_child(boss_bar)
 
 func update_hp_bar():
@@ -89,6 +89,8 @@ func check_phase():
 				if boss_bar != null:
 					boss_bar.visible = true
 			if phase == 2:
+				boss_bar.update_name("EL TRUT")
+				boss_bar.set_title("The Dark Beast")
 				add_to_group("attackable")
 
 		phases[phase][1] -= 1

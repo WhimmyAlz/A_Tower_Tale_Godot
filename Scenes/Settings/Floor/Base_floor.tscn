@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://sq7dj0d6vv7a" path="res://Scenes/Settings/Floor/Sprites/Background_walls/TG_wall3.png" id="9_qenw3"]
 [ext_resource type="Texture2D" uid="uid://b8o2m50ekfdg6" path="res://Scenes/Settings/Floor/Sprites/Background_walls/TG_wall4.png" id="10_fo121"]
 [ext_resource type="Script" uid="uid://bvn3camlnhkdq" path="res://Scenes/Settings/Floor/ui_containers.gd" id="15_hsfq4"]
+[ext_resource type="PackedScene" uid="uid://ba3e585dn1mfc" path="res://Scenes/Mobs/patchworked/patchworked.tscn" id="16_hsfq4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5mogd"]
 texture = ExtResource("5_wgy1v")
@@ -136,3 +137,6 @@ offset_right = 905.0
 offset_bottom = 754.0
 mouse_filter = 2
 alignment = 2
+
+[node name="Patchworked" parent="." unique_id=141342684 instance=ExtResource("16_hsfq4")]
+position = Vector2(-621, 673)

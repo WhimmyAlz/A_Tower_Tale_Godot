@@ -10,7 +10,7 @@ var floors := 0
 
 var instant_chat = false
 var death_position
-# Notes: Abyssal cult revolves around the occult/abyss energy
+# Notes: Abyssal/chaos cult revolves around the occult/abyss/ energy
 
 var player_class := "brawler"
 var player_XP := 0

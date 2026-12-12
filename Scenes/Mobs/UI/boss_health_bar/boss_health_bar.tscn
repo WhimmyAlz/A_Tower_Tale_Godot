@@ -53,6 +53,22 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 64
 theme_override_font_sizes/bold_font_size = 64
 bbcode_enabled = true
-text = "
+text = "[b]Sample
 "
 horizontal_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1394886729]
+layout_mode = 0
+offset_left = 518.0
+offset_top = 157.0
+offset_right = 1552.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.8666667, 0.6862745, 0, 0.7490196)
+theme_override_font_sizes/normal_font_size = 28
+theme_override_font_sizes/bold_font_size = 28
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

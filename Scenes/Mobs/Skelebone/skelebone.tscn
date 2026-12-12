@@ -159,7 +159,8 @@ script = ExtResource("1_wahd0")
 [node name="SkeleboneSprite" type="AnimatedSprite2D" parent="." unique_id=830129671]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_pjrle")
-animation = &"attack"
+animation = &"walk"
+frame_progress = 0.45510447
 
 [node name="SkeleboneHitbox" type="CollisionShape2D" parent="." unique_id=1969949659]
 position = Vector2(-2, -0.75)
@@ -167,6 +168,7 @@ shape = SubResource("RectangleShape2D_kt8of")
 
 [node name="HealthBar" parent="." unique_id=542308091 instance=ExtResource("5_wvn5m")]
 position = Vector2(-1.25, -61.25)
+scale = Vector2(0.25, 0.25)
 
 [node name="EnemyStatsList" parent="." unique_id=952394224 instance=ExtResource("6_l6un5")]
 visible = false

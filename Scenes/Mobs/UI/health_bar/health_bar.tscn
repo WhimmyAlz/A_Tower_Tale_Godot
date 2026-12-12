@@ -6,10 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://5bpu5ikhqit7" path="res://Scenes/Mobs/UI/health_bar/enemy_hp_bars/color.png" id="3_v2i8e"]
 
 [node name="HealthBar" type="Node2D" unique_id=542308091]
-scale = Vector2(0.25, 0.25)
 script = ExtResource("1_hft3l")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=666693607]
+texture_filter = 1
 offset_left = -100.0
 offset_top = -44.0
 offset_right = 109.0
@@ -40,6 +40,6 @@ offset_right = 100.0
 offset_bottom = 44.0
 theme_override_font_sizes/bold_font_size = 24
 bbcode_enabled = true
-text = "[b]Kiefer[/b]"
+text = "[b]insert name[/b]"
 horizontal_alignment = 1
 vertical_alignment = 1

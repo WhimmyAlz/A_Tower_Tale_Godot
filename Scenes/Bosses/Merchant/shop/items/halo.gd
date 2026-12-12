@@ -5,11 +5,12 @@ var Item = "HALO"
 func set_button_descriptions():
 	if Global.has_halo:
 		raw_description = "You already have a halo?"
-	elif check_price("Hey pal, don't think you got enough there, you need %s xp, broke bum." % value):
-		raw_description = "Buy a halo for %d xp?" % [value]
+	elif check_price("Hey pal, don't think you got enough there, you need %s xp, broke bum." % price):
+		raw_description = "Buy a halo for %d xp?" % [price]
 	description = "[b]%s[/b]" % raw_description
 
 func set_item_values():
+	price = 225
 	value = 225
 
 func _ready() -> void:
@@ -29,10 +30,10 @@ func _on_texture_button_mouse_entered() -> void:
 
 ## item used
 func _on_texture_button_button_up() -> void:
-	if mouse_over and Global.player_XP >= value and not Global.has_halo:
+	if mouse_over and Global.player_XP >= price and not Global.has_halo:
 		Global.has_halo = true
 		player.get_node("Attached UI Elements").get_node("halo").visible = true
-		Global.player_XP -= int(value)
+		Global.player_XP -= int(price)
 
 		set_item_values()
 		set_button_descriptions()
