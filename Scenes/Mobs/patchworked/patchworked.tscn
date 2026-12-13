@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ba3e585dn1mfc"]
 
 [ext_resource type="Script" uid="uid://6ua4tw4pmwey" path="res://Scenes/Mobs/patchworked/patchworked.gd" id="1_6rm1f"]
-[ext_resource type="Texture2D" uid="uid://bl7ohfd3n5w7q" path="res://Scenes/Mobs/patchworked/sprites/patchworked_attack.png" id="1_lnfpp"]
+[ext_resource type="Texture2D" uid="uid://cbevby2ff285r" path="res://Scenes/Mobs/patchworked/sprites/patchworked_attack.png" id="1_lnfpp"]
 [ext_resource type="Texture2D" uid="uid://dxw8twyj7kv3l" path="res://Scenes/Mobs/patchworked/sprites/patchworked_idle.png" id="2_kdm11"]
 [ext_resource type="Texture2D" uid="uid://chv6jgxc4smuj" path="res://Scenes/Mobs/patchworked/sprites/patchworked_walk.png" id="3_6rm1f"]
 [ext_resource type="PackedScene" uid="uid://c7tlcevue5q4l" path="res://Scenes/Mobs/UI/health_bar/health_bar.tscn" id="4_kdm11"]
@@ -30,6 +30,18 @@ region = Rect2(1024, 0, 256, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_2lkci"]
 atlas = ExtResource("1_lnfpp")
 region = Rect2(1280, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qx6xw"]
+atlas = ExtResource("1_lnfpp")
+region = Rect2(1536, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3ebe"]
+atlas = ExtResource("1_lnfpp")
+region = Rect2(1792, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jv0du"]
+atlas = ExtResource("1_lnfpp")
+region = Rect2(2048, 0, 256, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gjcum"]
 atlas = ExtResource("2_kdm11")
@@ -87,10 +99,19 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2lkci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qx6xw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3ebe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jv0du")
 }],
 "loop": true,
 "name": &"attack",
-"speed": 6.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -145,7 +166,7 @@ texture_filter = 1
 position = Vector2(0, -1)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_qx6xw")
-animation = &"idle"
+animation = &"attack"
 
 [node name="PatchworkedHitbox" type="CollisionShape2D" parent="." unique_id=899311811]
 position = Vector2(-3, 15)

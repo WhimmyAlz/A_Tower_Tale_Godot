@@ -1,6 +1,6 @@
 extends enemyBase
 
-var bone = preload("res://Scenes/Mobs/Skelebone/bone.tscn")
+var shockwave = preload("res://Scenes/Mobs/patchworked/patchworked_shockwave.tscn")
 
 var stats_offset = Vector2(200, -30)
 
@@ -28,15 +28,13 @@ func move(animation):
 
 	set_direction(self, player)
 
-func throw_bone():
-	var projectile = bone.instantiate()
-	var proj_position = self.position + Vector2(self.direction * 6, -100)
-	var proj_speed = 10 + abs(self.position.x - player.position.x) * 0.005
-	var proj_lifetime = 90
+func slam():
+	var wave = shockwave.instantiate()
 	
-	projectile.init(proj_position, proj_speed, self.direction, proj_lifetime)
-	projectile.set_damage(Damage)
-	get_tree().current_scene.get_node("Projectiles").add_child(projectile)
+	wave.set_damage(Damage)
+	wave.set_size(1.5)
+	wave.set_pos(position + Vector2(direction * 500, 175))
+	get_tree().current_scene.get_node("Projectiles").add_child(wave)
 
 func on_death():
 	if death_rewards == 1:
@@ -88,16 +86,16 @@ func _physics_process(_delta: float) -> void:
 			patchworked_animation.pause()
 			stunnedf -= 1
 		
-	elif attackt >= 300 and attackt <= 380:
+	elif attackt >= 300 and attackt <= 388:
 		if attackt == 315:
 			face_player(patchworked_animation)
 			$PatchworkedSprite.play("attack")
 		
-		if attackt == 365:
-			throw_bone()
+		if attackt == 362:
+			slam()
 	
 		attackt += 1
-	if attackt >= 380:
+	if attackt >= 388:
 		attackt = 0
 	
 	take_all_status_effects()

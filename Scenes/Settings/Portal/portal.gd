@@ -14,6 +14,7 @@ var preload_nell = preload("res://Scenes/Bosses/Nell/Nell.tscn")
 var preload_gray_bird = preload("res://Scenes/Mobs/gray_bird/gray_bird.tscn")
 var preload_shadow_hand = preload("res://Scenes/Mobs/shadow_hand/Shadow_hand.tscn")
 var preload_mourning_ghoul = preload("res://Scenes/Bosses/Mourning Ghoul/Mourning_ghoul.tscn")
+var preload_patchworked = preload("res://Scenes/Mobs/patchworked/patchworked.tscn")
 
 func set_pos(vector2):
 	position = vector2
@@ -103,7 +104,11 @@ func spawn_mourning_ghoul(pos, level):
 	mourning_ghoul.Level = level
 	base_floor.add_enemy(mourning_ghoul)
 
-
+func spawn_patchworked(pos, level):
+	var patchworked = preload_patchworked.instantiate()
+	patchworked.set_pos(pos)
+	patchworked.Level = level
+	base_floor.add_enemy(patchworked)
 
 func init_floor_mobs_normal(floor_num):
 	if floor_num == 1:
@@ -159,6 +164,11 @@ func init_floor_mobs_normal(floor_num):
 	elif floor_num == 15:
 		spawn_mourning_ghoul(Vector2(700, 600), 1)
 	elif floor_num == 16:
+		spawn_patchworked(Vector2(-600, 0), 4)
+	elif floor_num == 17:
+		spawn_patchworked(Vector2(-600, 0), 6)
+		spawn_patchworked(Vector2(600, 0), 4)
+	else:
 		get_tree().change_scene_to_file("res://Splash_Loading screens/demoEndScreen.tscn")
 
 
@@ -216,6 +226,11 @@ func init_floor_mobs_easy(floor_num):
 	elif floor_num == 15:
 		spawn_mourning_ghoul(Vector2(700, 600), 0)
 	elif floor_num == 16:
+		spawn_patchworked(Vector2(-600, 0), 1)
+	elif floor_num == 17:
+		spawn_patchworked(Vector2(-600, 0), 2)
+		spawn_patchworked(Vector2(600, 0), 1)
+	else:
 		get_tree().change_scene_to_file("res://Splash_Loading screens/demoEndScreen.tscn")
 
 
