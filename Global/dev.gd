@@ -195,7 +195,7 @@ func spawn(command):
 	var gray_bird = preload("res://Scenes/Mobs/gray_bird/gray_bird.tscn")
 	var shadow_hand = preload("res://Scenes/Mobs/shadow_hand/Shadow_hand.tscn")
 	var mourning_ghoul = preload("res://Scenes/Bosses/Mourning Ghoul/Mourning_ghoul.tscn")
-	
+	var patchworked = preload("res://Scenes/Mobs/patchworked/patchworked.tscn")
 	if correct_args:
 		var valid = command[2].is_valid_int()
 		if int(command[1]) >= 0 and not valid:
@@ -226,6 +226,8 @@ func spawn(command):
 				spawn_enemy(shadow_hand, command[2])
 			elif command[1] == "mourning_ghoul":
 				spawn_enemy(mourning_ghoul, command[2])
+			elif command[1] == "patchworked":
+				spawn_enemy(patchworked, command[2])
 			else:
 				log_text("Enemy name not found.")
 				return(false)
