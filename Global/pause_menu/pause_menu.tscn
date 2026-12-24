@@ -23,8 +23,10 @@
 [ext_resource type="Texture2D" uid="uid://b06nlyoq7j63g" path="res://Scenes/Bosses/Odon/Sprites/odon_attack_2.png" id="14_tkfvf"]
 [ext_resource type="Texture2D" uid="uid://vd0srflrkkef" path="res://Scenes/Bosses/Sir Blob/Sprites/sir_blob_run.png" id="15_7r7us"]
 [ext_resource type="Texture2D" uid="uid://xt18ws3ek2sl" path="res://Scenes/Mobs/Undead_ranger/Sprites/undead_ranger_attack.png" id="17_cgyrc"]
+[ext_resource type="Texture2D" uid="uid://chv6jgxc4smuj" path="res://Scenes/Mobs/patchworked/sprites/patchworked_walk.png" id="17_k074d"]
 [ext_resource type="Texture2D" uid="uid://dqdc3ceyxl4b1" path="res://Scenes/Mobs/shadow_hand/Sprites/shadow_hand_idle.png" id="17_o5piy"]
 [ext_resource type="Texture2D" uid="uid://djo7mkd8314hp" path="res://Scenes/Mobs/undead_warrior/Sprites/undead_warrior_walk.png" id="18_o5piy"]
+[ext_resource type="Texture2D" uid="uid://dgm3sb652a52g" path="res://Scenes/Mobs/undead_rogue/Sprites/undead_rouge_idle.png" id="22_o5piy"]
 [ext_resource type="PackedScene" uid="uid://w3n0h62ro8ng" path="res://Global/num_keypad/num_keypad.tscn" id="24_cgyrc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfknq"]
@@ -253,6 +255,34 @@ region = Rect2(1600, 0, 200, 200)
 atlas = ExtResource("14_tkfvf")
 region = Rect2(1800, 0, 200, 200)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_eep7d"]
+atlas = ExtResource("17_k074d")
+region = Rect2(0, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmf02"]
+atlas = ExtResource("17_k074d")
+region = Rect2(256, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osnot"]
+atlas = ExtResource("17_k074d")
+region = Rect2(512, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7ouf"]
+atlas = ExtResource("17_k074d")
+region = Rect2(768, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvaa4"]
+atlas = ExtResource("17_k074d")
+region = Rect2(1024, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktnvs"]
+atlas = ExtResource("17_k074d")
+region = Rect2(1280, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qidya"]
+atlas = ExtResource("17_k074d")
+region = Rect2(1536, 0, 256, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_f8y77"]
 atlas = ExtResource("17_o5piy")
 region = Rect2(0, 0, 100, 100)
@@ -332,6 +362,22 @@ region = Rect2(528, 0, 88, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_unvyv"]
 atlas = ExtResource("17_cgyrc")
 region = Rect2(616, 0, 88, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpcwq"]
+atlas = ExtResource("22_o5piy")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53dks"]
+atlas = ExtResource("22_o5piy")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqcfi"]
+atlas = ExtResource("22_o5piy")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofxj3"]
+atlas = ExtResource("22_o5piy")
+region = Rect2(384, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4selb"]
 atlas = ExtResource("18_o5piy")
@@ -517,6 +563,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_eep7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmf02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osnot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7ouf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvaa4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktnvs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qidya")
+}],
+"loop": true,
+"name": &"patchworked",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_f8y77")
 }, {
 "duration": 1.0,
@@ -593,6 +665,23 @@ animations = [{
 }],
 "loop": true,
 "name": &"undead ranger",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpcwq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53dks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqcfi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ofxj3")
+}],
+"loop": true,
+"name": &"undead rogue",
 "speed": 6.0
 }, {
 "frames": [{
@@ -1060,7 +1149,7 @@ texture_filter = 1
 position = Vector2(362, 435)
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_lwbbr")
-animation = &"shadow hand"
+animation = &"undead rogue"
 autoplay = "nerd"
 
 [node name="button_right" type="TextureButton" parent="pause_menu/Enemy_guide" unique_id=359347525]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nsmbofiq3pw0"
-path="res://.godot/imported/undead_rogue_attack.png-32a6667dc833d59348248cb058f1cc97.ctex"
+uid="uid://dgm3sb652a52g"
+path="res://.godot/imported/undead_rouge_idle.png-999594dcf85b232fe62ef77913a90024.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Mobs/undead_rogue/undead_rogue_attack.png"
-dest_files=["res://.godot/imported/undead_rogue_attack.png-32a6667dc833d59348248cb058f1cc97.ctex"]
+source_file="res://Scenes/Mobs/undead_rogue/Sprites/undead_rouge_idle.png"
+dest_files=["res://.godot/imported/undead_rouge_idle.png-999594dcf85b232fe62ef77913a90024.ctex"]
 
 [params]
 

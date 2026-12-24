@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca1o7tlla2gv7"
-path="res://.godot/imported/dark_shard.png-1be5a1559d21adda47dac6c25ccb7c6d.ctex"
+uid="uid://bjqgjf7si22f5"
+path="res://.godot/imported/dark_explosion.png-ee494c22415aa618fc9df2b334719343.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Mobs/undead_rogue/dark_shard.png"
-dest_files=["res://.godot/imported/dark_shard.png-1be5a1559d21adda47dac6c25ccb7c6d.ctex"]
+source_file="res://Scenes/Mobs/undead_rogue/Sprites/dark_explosion.png"
+dest_files=["res://.godot/imported/dark_explosion.png-ee494c22415aa618fc9df2b334719343.ctex"]
 
 [params]
 

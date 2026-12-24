@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://t2heref1n6xg"]
+
+[ext_resource type="Texture2D" uid="uid://nsmbofiq3pw0" path="res://Scenes/Mobs/undead_rogue/Sprites/undead_rogue_attack.png" id="1_2sin3"]
+[ext_resource type="Script" uid="uid://b7nymrgbfkxwf" path="res://Scenes/Mobs/undead_rogue/undead_rogue.gd" id="1_xl3ga"]
+[ext_resource type="Texture2D" uid="uid://dgm3sb652a52g" path="res://Scenes/Mobs/undead_rogue/Sprites/undead_rouge_idle.png" id="2_xl3ga"]
+[ext_resource type="Texture2D" uid="uid://ds1fdiv16x8k5" path="res://Scenes/Mobs/undead_rogue/Sprites/undead_rogue_walk.png" id="3_i11yt"]
+[ext_resource type="PackedScene" uid="uid://c7tlcevue5q4l" path="res://Scenes/Mobs/UI/health_bar/health_bar.tscn" id="4_t1e2x"]
+[ext_resource type="PackedScene" uid="uid://d4j32rxliilcg" path="res://Scenes/Mobs/UI/Stats_list/enemy_stats_list.tscn" id="5_mpv81"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khdp3"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnjkj"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdo1v"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_085f7"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_memf0"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6ax0"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gqhe"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qf7c"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2wgg"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oetr5"]
+atlas = ExtResource("1_2sin3")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7840g"]
+atlas = ExtResource("2_xl3ga")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tg500"]
+atlas = ExtResource("2_xl3ga")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfd3u"]
+atlas = ExtResource("2_xl3ga")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fe51k"]
+atlas = ExtResource("2_xl3ga")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ksql"]
+atlas = ExtResource("3_i11yt")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6to8"]
+atlas = ExtResource("3_i11yt")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6idry"]
+atlas = ExtResource("3_i11yt")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qmck"]
+atlas = ExtResource("3_i11yt")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_014qk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khdp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnjkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdo1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_085f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_memf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6ax0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gqhe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qf7c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2wgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oetr5")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7840g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tg500")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfd3u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fe51k")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ksql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6to8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6idry")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qmck")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pblak"]
+size = Vector2(168, 495)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jj31b"]
+size = Vector2(170, 497)
+
+[node name="undead_rogue" type="CharacterBody2D" unique_id=1535759327 groups=["enemy"]]
+collision_layer = 4
+input_pickable = true
+script = ExtResource("1_xl3ga")
+
+[node name="UndeadRogueSprite" type="AnimatedSprite2D" parent="." unique_id=2143328606]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_014qk")
+animation = &"attack"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1633364549]
+position = Vector2(-2, 11.5)
+shape = SubResource("RectangleShape2D_pblak")
+
+[node name="HealthBar" parent="." unique_id=542308091 instance=ExtResource("4_t1e2x")]
+position = Vector2(-2, -277)
+
+[node name="EnemyStatsList" parent="." unique_id=952394224 instance=ExtResource("5_mpv81")]
+visible = false
+position = Vector2(-176, -8)
+
+[node name="stats_collider" type="Area2D" parent="." unique_id=2102269221 groups=["enemy"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stats_collider" unique_id=235033702]
+process_mode = 3
+position = Vector2(-1, 12.5)
+shape = SubResource("RectangleShape2D_jj31b")
+
+[connection signal="mouse_entered" from="stats_collider" to="." method="_on_stats_collider_mouse_entered"]
+[connection signal="mouse_exited" from="stats_collider" to="." method="_on_stats_collider_mouse_exited"]

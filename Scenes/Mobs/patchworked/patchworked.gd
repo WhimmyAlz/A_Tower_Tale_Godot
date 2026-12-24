@@ -7,7 +7,7 @@ var stats_offset = Vector2(200, -30)
 @onready var patchworked_animation = $PatchworkedSprite
 
 func set_description():
-	description = "[b]Patchworked[/b]\nLevel: %d\n\n[i]\"Let. Us. Free.\"[/i]\n\nHealth: %d\nDamage: %d\nDefense: %d\nDefense Penetration: %d\n\nDescription:\nA living amalgamation of stitched flesh.\n\nDrops:\n2-4 Essence of Regret (33%%)\nBone fragment (1-5)\n%d-%dxp" % [Level, Health, Damage, Defense, Defense_pen, xp_range[0], xp_range[1]]
+	description = "[b]Patchworked[/b]\nLevel: %d\n\n[i]\"Let. Us. Free.\"[/i]\n\nHealth: %d\nDamage: %d\nDefense: %d\nDefense Penetration: %d\n\nDescription:\nA living amalgamation of stitched flesh.\n\nDrops:\n2-4 Essence of Regret (100%%)\n1-5 Bone fragment (100%%)\n%d-%dxp" % [Level, Health, Damage, Defense, Defense_pen, xp_range[0], xp_range[1]]
 
 func set_pos(pos):
 	position = pos
@@ -112,10 +112,8 @@ func _physics_process(_delta: float) -> void:
 func take_stun(stun_time):
 	var reduced_stuntime = int(stun_time * 0.75)
 	
-	if shock_stacks == 0 or stunnedf == 0: 
+	if stunnedf == 0: 
 		stunnedf = reduced_stuntime
-	else:
-		stunnedf += int(reduced_stuntime * (shock_stacks/100))
 
 func take_knockback(kb, dir):
 	self.velocity.x += kb * dir * 75 # 100 cuz kb too weak otherwise (want to use lower values)

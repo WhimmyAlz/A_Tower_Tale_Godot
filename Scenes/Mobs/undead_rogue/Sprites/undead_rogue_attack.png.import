@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjqgjf7si22f5"
-path="res://.godot/imported/dark_explosion.png-198bc1d5c8129250a2e4ec9bbee30451.ctex"
+uid="uid://nsmbofiq3pw0"
+path="res://.godot/imported/undead_rogue_attack.png-5a8471f141947f567dd504269d2cb0a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Mobs/undead_rogue/dark_explosion.png"
-dest_files=["res://.godot/imported/dark_explosion.png-198bc1d5c8129250a2e4ec9bbee30451.ctex"]
+source_file="res://Scenes/Mobs/undead_rogue/Sprites/undead_rogue_attack.png"
+dest_files=["res://.godot/imported/undead_rogue_attack.png-5a8471f141947f567dd504269d2cb0a9.ctex"]
 
 [params]
 

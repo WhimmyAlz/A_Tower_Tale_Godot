@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgm3sb652a52g"
-path="res://.godot/imported/undead_rouge_idle.png-143188710438f398845dd7f67f028b36.ctex"
+uid="uid://ca1o7tlla2gv7"
+path="res://.godot/imported/dark_shard.png-22e05e8f238d95ff27063d389d9b6764.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Mobs/undead_rogue/undead_rouge_idle.png"
-dest_files=["res://.godot/imported/undead_rouge_idle.png-143188710438f398845dd7f67f028b36.ctex"]
+source_file="res://Scenes/Mobs/undead_rogue/Sprites/dark_shard.png"
+dest_files=["res://.godot/imported/dark_shard.png-22e05e8f238d95ff27063d389d9b6764.ctex"]
 
 [params]
 

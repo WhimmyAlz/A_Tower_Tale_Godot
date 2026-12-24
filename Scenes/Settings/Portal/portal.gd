@@ -15,6 +15,8 @@ var preload_gray_bird = preload("res://Scenes/Mobs/gray_bird/gray_bird.tscn")
 var preload_shadow_hand = preload("res://Scenes/Mobs/shadow_hand/Shadow_hand.tscn")
 var preload_mourning_ghoul = preload("res://Scenes/Bosses/Mourning Ghoul/Mourning_ghoul.tscn")
 var preload_patchworked = preload("res://Scenes/Mobs/patchworked/patchworked.tscn")
+var preload_undead_rogue = preload("res://Scenes/Mobs/undead_rogue/undead_rogue.tscn")
+
 
 func set_pos(vector2):
 	position = vector2
@@ -110,6 +112,13 @@ func spawn_patchworked(pos, level):
 	patchworked.Level = level
 	base_floor.add_enemy(patchworked)
 
+func spawn_undead_rogue(pos, level):
+	var undead_rogue = preload_undead_rogue.instantiate()
+	undead_rogue.set_pos(pos)
+	undead_rogue.Level = level
+	base_floor.add_enemy(undead_rogue)
+
+
 func init_floor_mobs_normal(floor_num):
 	if floor_num == 1:
 		spawn_nerd(Vector2(800, 0), 2)
@@ -168,6 +177,14 @@ func init_floor_mobs_normal(floor_num):
 	elif floor_num == 17:
 		spawn_patchworked(Vector2(-600, 0), 6)
 		spawn_patchworked(Vector2(600, 0), 4)
+	elif floor_num == 18:
+		spawn_undead_rogue(Vector2(-600, 0), 5)
+		spawn_patchworked(Vector2(600, 0), 7)
+	elif floor_num == 19:
+		spawn_undead_rogue(Vector2(-700, 0), 21)
+		spawn_undead_warrior(Vector2(-600, 0), 11)
+		spawn_undead_warrior(Vector2(600, 0), 21)
+		spawn_undead_ranger(Vector2(700, 0), 17)
 	else:
 		get_tree().change_scene_to_file("res://Splash_Loading screens/demoEndScreen.tscn")
 
@@ -230,6 +247,14 @@ func init_floor_mobs_easy(floor_num):
 	elif floor_num == 17:
 		spawn_patchworked(Vector2(-600, 0), 2)
 		spawn_patchworked(Vector2(600, 0), 1)
+	elif floor_num == 18:
+		spawn_undead_rogue(Vector2(-600, 0), 2)
+		spawn_patchworked(Vector2(600, 0), 3)
+	elif floor_num == 19:
+		spawn_undead_rogue(Vector2(-700, 0), 10)
+		spawn_undead_warrior(Vector2(600, 0), 6)
+		spawn_undead_warrior(Vector2(600, 0), 10)
+		spawn_undead_ranger(Vector2(700, 0), 8)
 	else:
 		get_tree().change_scene_to_file("res://Splash_Loading screens/demoEndScreen.tscn")
 
