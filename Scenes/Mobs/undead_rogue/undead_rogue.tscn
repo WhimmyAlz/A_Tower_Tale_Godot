@@ -75,10 +75,6 @@ region = Rect2(128, 0, 128, 128)
 atlas = ExtResource("3_i11yt")
 region = Rect2(256, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3qmck"]
-atlas = ExtResource("3_i11yt")
-region = Rect2(384, 0, 128, 128)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_014qk"]
 animations = [{
 "frames": [{
@@ -142,13 +138,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6idry")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3qmck")
 }],
 "loop": true,
 "name": &"walk",
-"speed": 5.0
+"speed": 6.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pblak"]
@@ -166,7 +159,7 @@ script = ExtResource("1_xl3ga")
 texture_filter = 1
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_014qk")
-animation = &"attack"
+animation = &"walk"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1633364549]
