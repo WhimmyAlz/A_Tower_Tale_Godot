@@ -80,10 +80,10 @@ func set_level_stats():
 	
 	if check_stats_unchanged():
 		xp_range = [10, 16]
-		Health = 150 + (level * 40)
-		Max_Health = 150 + (level * 40)
+		Health = 180 + (level * 40)
+		Max_Health = 180 + (level * 40)
 		Speed = 4
-		Damage = 25 + (level * 2)
+		Damage = 35 + (level * 3)
 		Defense_pen = 0
 		Defense = 1
 
@@ -104,7 +104,7 @@ func set_dto():
 
 func _physics_process(_delta: float) -> void:
 	
-	if attackt >= 0 and attackt <= 199:
+	if attackt >= 0 and attackt <= 169:
 		if stunnedf == 0:
 			move($UndeadRogueSprite)
 			attackt += 1
@@ -113,13 +113,13 @@ func _physics_process(_delta: float) -> void:
 			undead_rogue_animation.pause()
 			stunnedf -= 1
 		
-	elif attackt >= 200 and attackt <= 265:
-		if attackt == 201:
+	elif attackt >= 170 and attackt <= 235:
+		if attackt == 171:
 			set_direction(self, player)
 			face_player(undead_rogue_animation)
 			$UndeadRogueSprite.play("attack")
 		
-		if attackt == 240:
+		if attackt == 210:
 			if shots == 2:
 				throw_double()
 				shots = 0
@@ -128,7 +128,7 @@ func _physics_process(_delta: float) -> void:
 			shots += 1
 	
 		attackt += 1
-	if attackt >= 265:
+	if attackt >= 235:
 		attackt = 0
 		
 	take_all_status_effects()

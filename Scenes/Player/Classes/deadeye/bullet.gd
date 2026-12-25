@@ -52,9 +52,9 @@ func check_hit():
 			charge_ult()
 			if collider.take_damage(damage, calc_pierce(collider.get_defense())):
 				if crit_stam:
-					Global.stamina = minf(Global.stamina + (Global.max_stamina * 0.2), Global.max_stamina)
+					Global.stamina = minf(Global.stamina + (Global.max_stamina * 0.25), Global.max_stamina)
 				if mega_shot:
-					collider.inflict_shock(50)
+					collider.inflict_shock(80)
 			collider.take_knockback(knockback, direction)
 			collider.take_knockbackY(knockbackY)
 			collider.reset_gravity()

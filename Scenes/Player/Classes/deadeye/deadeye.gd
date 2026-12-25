@@ -28,12 +28,12 @@ var scope_preload = preload("res://Scenes/Player/Classes/deadeye/scope.tscn")
 
 func get_description():
 	descriptions = {
-	"attack_1": ["[b]Quick Shot[/b]\n", "Quickly fires a single bullet. Crits give you 20% of your max stamina. \n[color=dodger_blue]Consumes 25 stamina.[/color]\n\n", "Damage: [color=red]%.1f[/color] (40%% + 0.4x dexterity)x4\n" % ((0.4 * Global.power) + (0.4 * Global.dexterity)), "Cooldown: %.2fs\n" % (float(attack1_max_t)/60), "Knockback: 3\n", "Stuntime: 0.16s\n"],
+	"attack_1": ["[b]Quick Shot[/b]\n", "Quickly fires a single bullet. Crits give you 25% of your max stamina. \n[color=dodger_blue]Consumes 25 stamina.[/color]\n\n", "Damage: [color=red]%.1f[/color] (50%% + 0.5x dexterity)x4\n" % ((0.5 * Global.power) + (0.5 * Global.dexterity)), "Cooldown: %.2fs\n" % (float(attack1_max_t)/60), "Knockback: 3\n", "Stuntime: 0.16s\n"],
 	"attack_2": ["[b]Kick[/b]\n", "Kicks an enemy into the air, leaving them vulnerable. -15% chance to crit. \n[color=dodger_blue]Consumes 15 stamina.[/color]\n\n", "Damage: [color=red]%.1f[/color] (100%% + Strength)\n" % ((1 * Global.power) + (1 * Global.strength)),"Cooldown: %.2fs\n" % (float(attack2_max_t)/60), "Knockback: 15\n", "Stuntime: 0.75s\n"],
 	"attack_3": ["[b]Bullet Rain[/b]\n", "Shoots a special bullet which causes 15 bullets to fall upon the enemy hit. Falling bullets do half of inital damage.\n[color=dodger_blue]Consumes 75 stamina.[/color]\n\n", "Damage: [color=red]%.1f[/color] (40%% + 0.4x dexterity)\n" % ((0.4 * Global.power) + (0.4 * Global.dexterity)),"Cooldown: %.2fs\n" % (float(attack3_max_t)/60), "Knockback: 3\n", "Stuntime: 0.16s\n"],
-	"attack_4": ["[b]Cover Me![/b]\n", "Calls for cover fire. 3 special shots are fired at random enemies, piercing them and inflicting fire. \n[color=dodger_blue]Consumes 60 stamina.[/color]\n\n", "Damage: [color=red]%.1f[/color] (60%% + 0.6x dexterity)x3\n" % ((0.6 * Global.power) + (0.6 * Global.dexterity)),"Cooldown: %.2fs\n" % (float(attack4_max_t)/60), "Knockback: 0\n", "Stuntime: 0.2s\n\n", "Inflicts [color=orange]Fire 9[/color]\n"],
+	"attack_4": ["[b]Cover Me![/b]\n", "Calls for cover fire. 3 special shots are fired at random enemies, piercing them and inflicting fire. \n[color=dodger_blue]Consumes 60 stamina.[/color]\n\n", "Damage: [color=red]%.1f[/color] (70%% + 0.7x dexterity)x3\n" % ((0.7 * Global.power) + (0.7 * Global.dexterity)),"Cooldown: %.2fs\n" % (float(attack4_max_t)/60), "Knockback: 0\n", "Stuntime: 0.2s\n\n", "Inflicts [color=orange]Fire 9[/color]\n"],
 	"attack_5": ["[b]Gun Boomerang[/b]\n", "Throw a revolver which spins forward before flying back while rapidly firing bullets. \n[color=dodger_blue]Consumes 75 stamina.[/color]\n\n", "Damage: [color=red]%.1f[/color] (30%% + 0.3x dexterity)\n" % (0.3 * Global.power + 0.3 * Global.dexterity), "Cooldown: %.2fs\n" % (float(attack5_max_t)/60), "Knockback: 5\n", "Stuntime: 0.25s\n"],
-	"ultimate": ["[b]Big Bill[/b]\n", "Charges up a massive bullet that rips through enemies whilst inflicting heavy burn.\n[color=dodger_blue]Consumes 0 stamina.[/color]\n\n", "Damage: [color=red]%.1f[/color] (350%% + 3.5x dexterity)\n" % ((3.5 * Global.power) + (3.5 * Global.dexterity)), "Cooldown: %.2fs\n" % (float(ultimate_max_t)/60), "Knockback: 10\n", "Stuntime: 1.5s\n\n", "Inflicts [color=orange]Fire 30[/color], crits inflict [color=yellow]Shock 50[/color]"],
+	"ultimate": ["[b]Big Bill[/b]\n", "Charges up a massive bullet that rips through enemies whilst inflicting heavy burn.\n[color=dodger_blue]Consumes 0 stamina.[/color]\n\n", "Damage: [color=red]%.1f[/color] (350%% + 3.5x dexterity)\n" % ((3.5 * Global.power) + (3.5 * Global.dexterity)), "Cooldown: %.2fs\n" % (float(ultimate_max_t)/60), "Knockback: 10\n", "Stuntime: 1.5s\n\n", "Inflicts [color=orange]Fire 30[/color], crits inflict [color=yellow]Shock 80[/color]"],
 	}
 	return(descriptions)
 
@@ -64,7 +64,7 @@ func attack_1():
 		if Global.attack1t == 7:
 			bullet = bullet_proj.instantiate()
 			bullet.set_player(player)
-			bullet.set_damage((0.4 * Global.power) + (0.4 * Global.dexterity))
+			bullet.set_damage((0.5 * Global.power) + (0.5 * Global.dexterity))
 			bullet.set_knockback(3)
 			bullet.set_pos(player.position + Vector2(100 * Global.player_dir, randi_range(-102, -98)))
 			bullet.set_stuntime(10)
@@ -203,7 +203,7 @@ func attack_4():
 				scope = scope_preload.instantiate()
 				scope.set_player(player)
 				scope.set_target(enemy_list.get_child(randi_range(0, enemy_list.get_child_count()-1)))
-				scope.set_damage((0.6 * Global.power) + (0.6 * Global.dexterity))
+				scope.set_damage((0.7 * Global.power) + (0.7 * Global.dexterity))
 
 				get_tree().current_scene.get_node("Projectiles").add_child(scope)
 

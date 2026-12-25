@@ -46,7 +46,7 @@ func _physics_process(_delta: float) -> void:
 	if oneshot == 1:
 		rotation += 0.2
 		position += velocity_vector
-		velocity_y += 0.4
+		velocity_y += 0.6
 	else:
 		rotation = 0
 		if $Area2D/AnimatedSprite2D.frame > 5:
