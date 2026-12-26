@@ -1,6 +1,6 @@
 extends "res://Scenes/Bosses/Merchant/shop/items/items_base.gd"
 
-static var class_list = ["brawler", "needle", "reaper", "paladin", "shadow", "deadeye", "lightning"]
+static var class_list = Global.class_list
 static var freebie = 1
 
 var required_items := {}

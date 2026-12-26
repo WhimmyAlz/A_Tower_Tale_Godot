@@ -13,6 +13,11 @@ var death_position
 # Notes: Abyssal/chaos cult revolves around the occult/abyss/ energy
 
 var player_class := "brawler"
+var class_list = ["brawler", "needle", "reaper", "paladin", "shadow", "deadeye", "lightning"]
+
+var player_trait := "none"
+var trait_list = ["none"]
+
 var player_XP := 0
 
 var max_jumps := 1

@@ -1,7 +1,7 @@
 extends Node2D
 
 var console_text
-var command_lib = {"stats" : 0, "setHealth" : 1, "setStamina" : 1, "spawn" : 2, "help" : 0, "fetchMobs" : 0, "killMobs" : 1, "mass" : 2, "keep" : 0, "add_item" : 1} # has a command name then a 
+var command_lib = {"stats" : 0, "setHealth" : 1, "setStamina" : 1, "spawn" : 2, "help" : 0, "fetchMobs" : 0, "killMobs" : 1, "mass" : 2, "keep" : 0, "addItem" : 1, "class" : 1} # has a command name then a 
 var track_increment = 0
 var auto_close = true
 var keep_ = false
@@ -122,8 +122,10 @@ func command_usage(txt):
 		return(mass(command))
 	elif command[0] == "keep":
 		return(keep(command))
-	elif command[0] == "add_item":
+	elif command[0] == "addItem":
 		return(add_item(command))
+	elif command[0] == "class":
+		return(Cclass(command))
 
 ## returns true or false based on correct amounts of arguments
 func arg_check(commands, args):
@@ -152,7 +154,7 @@ func set_health(command):
 	if correct_args:
 		var valid = command[1].is_valid_float()
 		if float(command[1]) <= 0.0 or not valid:
-			log_text("Error: Bad argument type. Requires (Positive int/float: amount) Argument. Value:")
+			log_text("Error: Bad argument type. Requires (Positive int/float: amount) Argument.")
 			return(false)
 		else:
 			Global.health = int(command[1])
@@ -356,11 +358,34 @@ func add_item(command):
 	var correct_args = arg_check(command, 1)
 	auto_close = true
 
-	if correct_args:
+	var valid = false
+	if command[1].replace("_", " ") in Global.item_colors:
+		valid = true
+
+	if correct_args and valid:
 		player.add_item(command[1].replace("_", " "))
 		log_text("Added %s 1x" % command[1])
 		log_text("Inventory: %s" % Global.Inventory)
 		return(true)
+	else:
+		log_text("Error: Bad argument type. Requires (string: valid item) Argument. List:%s" % str(Global.item_colors.keys()).replace(" ", "_"))
+		return(false)
+
+## changes player class
+func Cclass(command):
+	var correct_args = arg_check(command, 1)
+	auto_close = true
+
+	if correct_args:
+		var valid = false
+		if command[1] in Global.class_list:
+			valid = true
+		if not valid:
+			log_text("Error: Bad argument type. Requires (string: valid class) Argument. List:%s" % str(Global.class_list))
+			return(false)
+		else:
+			player.get_parent().change_class(command[1])
+			return(true)
 	else:
 		return(false)
 
