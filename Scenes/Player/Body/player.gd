@@ -267,6 +267,9 @@ func take_stun(stun_time):
 		status_effects.init_status_box("Stunned", 1, Global.stun_time, Color.WHITE)
 	else:
 		status_effects.update_status_box("Stunned", 1, Global.stun_time)
+	
+	if Global.player_trait == "Get up!" and Global.stun_time > 30:
+		Global.stun_time = 30
 
 func gain_xp(amount):
 	Global.player_XP += amount

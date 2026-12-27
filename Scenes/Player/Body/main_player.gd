@@ -38,6 +38,27 @@ func change_class(cls):
 	Global.health = Global.max_health * current_health_percentage
 	$PlayerBody/Class_Actions.set_class_items()
 
+func change_trait(trt):
+	
+	# removes previous trait buff
+	if Global.player_trait == "Regenerator":
+		Global.bonus_health_regen -= 15.0
+	elif Global.player_trait == "Gambler":
+		Global.crit_chance_adds += 8
+		Global.crit_damage_adds -= 0.45
+	
+
+	Global.player_trait = trt
+	
+	# adds new trait buff
+	if trt == "Regenerator":
+		Global.bonus_health_regen += 15.0
+	elif Global.player_trait == "Gambler":
+		Global.crit_chance_adds -= 8
+		Global.crit_damage_adds += 0.45
+	
+	$"Non Attached UI Elements/Inventory".update_trait_description()
+
 func set_shop_opened(val = true):
 	shop_opened = val
 	$"Non Attached UI Elements/MoveList".ignore_filter(val)

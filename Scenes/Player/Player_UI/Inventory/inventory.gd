@@ -58,6 +58,18 @@ func update_item_inventory():
 		else:
 			$ItemInventory/item_inventory.text += "[color=%s]%s (%d)[/color]\n" % [item_color, current_item, item_amount]
 
+func update_trait_description():
+	var description = "[b]Trait - %s[/b]\n" % Global.player_trait
+	if Global.player_trait == "None":
+		description += "Lol you ain't got nothing.\n\nPerks: literally nothing bro what do you expect? +100 strength? Nah, that is for people that has something."
+	elif Global.player_trait == "Get up!":
+		description += "\"You can't keep me down!\" - You [font_size=12](Probably)[/font_size]\n\nPerks:Your stun time cannot go beyond 0.5s."
+	elif Global.player_trait == "Regenerator":
+		description += "...\n\nPerks:\n+15% flat health regen"
+	elif Global.player_trait == "Gambler":
+		description += "LET IT RIDE.\n\nPerks:\n-8% crit chance\n+45% crit damage"
+	$Trait/Trait_label.text = description
+
 func _ready() -> void:
 	update_stats()
 

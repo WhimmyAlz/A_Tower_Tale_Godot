@@ -2,7 +2,7 @@ extends "res://Global/pause_menu/movable.gd"
 
 var level = 1
 var increment = 0
-var enemies_list = ["nerd", "merchant", "skelebone", "sir blob", "undead ranger", "undead warrior", "chomper", "nell", "odon", "gray bird", "shadow hand", "mourning ghoul", "patchworked", "undead rogue"]
+var enemies_list = Global.enemies_list
 #							   health  damage  def  dpen  speed  extra / quotes / desc / drops
 var enemies_stats = {"nerd" : ["80 40", "25 2", "0", "0", "10", "Nothing special.", "Erm Ackually", "A typical Nerd. Hopefully he doesn't try to talk to me.\n\n\nAttacks[left]\nPunch: Simple punch, deals 100% damage[/left]", "Drops:\nGlasses (50%)\nWeapon Parts (15%)\nUltimate Attack (10%)\n\nMutually Exclusive Drops:\nNew Attack (-%)\n36-48xp (-%)"],
 #			    health    dmg  def  dpen  spd  extra / quote / desc / drops

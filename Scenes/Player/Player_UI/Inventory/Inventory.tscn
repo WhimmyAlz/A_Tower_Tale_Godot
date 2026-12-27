@@ -199,7 +199,7 @@ theme_override_constants/line_separation = -10
 theme_override_font_sizes/normal_font_size = 64
 theme_override_font_sizes/bold_font_size = 128
 bbcode_enabled = true
-text = "[b]Level: 100[/b]
+text = "[b]Floor: 69420[/b]
 Exp: 10000/10000
 
 Health: 100/100
@@ -273,7 +273,7 @@ offset_bottom = 275.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ckiob")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Trait" unique_id=2023642519]
+[node name="Trait_label" type="RichTextLabel" parent="Trait" unique_id=2023642519]
 layout_mode = 0
 offset_left = 21.0
 offset_top = 23.0
@@ -286,7 +286,7 @@ theme_override_font_sizes/italics_font_size = 32
 theme_override_font_sizes/mono_font_size = 32
 bbcode_enabled = true
 text = "[b]Trait - None[/b]
-Lol you ain't got nothing
+Lol you ain't got nothing.
 
 Perks: literally nothing bro what do you expect? +100 strength? Nah, that is for people that has something."
 fit_content = true

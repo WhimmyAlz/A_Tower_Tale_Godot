@@ -1,11 +1,15 @@
 extends Node2D
 
 var console_text
-var command_lib = {"stats" : 0, "setHealth" : 1, "setStamina" : 1, "spawn" : 2, "help" : 0, "fetchMobs" : 0, "killMobs" : 1, "mass" : 2, "keep" : 0, "addItem" : 1, "class" : 1} # has a command name then a 
+var command_lib = {"stats" : 0, "setHealth" : 1, "setStamina" : 1, "spawn" : 2, "help" : 0, "fetchMobs" : 0, "kill" : 1, "mass" : 2, "keep" : 0, "addItem" : 1, "class" : 1, "list" : 1, "setXp" : 1, "change" : 2,
+"trait" : 1, } # has a command name then amount of arguments
 var track_increment = 0
 var auto_close = true
 var keep_ = false
 var keep_delay = 1
+
+var change_saves = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
 @onready var player = get_parent().get_parent().get_child(0)
 
 ## Fast track through commands
@@ -93,7 +97,7 @@ func find_and_return():
 	if command in command_lib:
 		return(full_command.split(" ")) # returns command and args in list form. [command, arguments]
 
-	log_text("Error: Command not found")
+	log_text("Error: Command not found\n")
 	$LineEdit.edit()
 	return(null)
 
@@ -116,7 +120,7 @@ func command_usage(txt):
 		return(help(command))
 	elif command[0] == "fetchMobs":
 		return(fetch_mobs(command))
-	elif command[0] == "killMobs":
+	elif command[0] == "kill":
 		return(kill_mobs(command))
 	elif command[0] == "mass":
 		return(mass(command))
@@ -126,13 +130,23 @@ func command_usage(txt):
 		return(add_item(command))
 	elif command[0] == "class":
 		return(Cclass(command))
+	elif command[0] == "list":
+		return(list(command))
+	elif command[0] == "setXp":
+		return(set_xp(command))
+	elif command[0] == "change":
+		return(change(command))
+	elif command[0] == "trait":
+		return(set_trait(command))
 
 ## returns true or false based on correct amounts of arguments
-func arg_check(commands, args):
+func arg_check(commands, args, log_statement=true):
 	if len(commands)-1 == args:
 		return(true)
+	elif log_statement:
+		log_text("Error: Bad argument amount. Requires ({args}) Argument.\n".format({"args" : args}))
+		return(false)
 	else:
-		log_text("Error: Bad argument amount. Requires ({args}) Argument.".format({"args" : args}))
 		return(false)
 
 ## Displays some basic game stats
@@ -234,7 +248,7 @@ func spawn(command):
 			elif command[1] == "undead_rogue":
 				spawn_enemy(undead_rogue, command[2])
 			else:
-				log_text("Enemy name not found.")
+				log_text("Enemy name not found. Use [color=gray]list 3[/color] to get enemy list.")
 				return(false)
 			return(true)
 		
@@ -247,7 +261,8 @@ func help(command):
 	nc_clear()
 
 	if correct_args:
-		log_text("Here are all the commands:\n%s" % [command_lib.keys()])
+		var formatted_commands = str(command_lib.keys()).replace(",", "\n").substr(1, len(str(command_lib.keys()))-2)
+		log_text("\nHere are all the commands:\n%s" % formatted_commands)
 		return(true)
 	else:
 		return(false)
@@ -354,6 +369,7 @@ func mass(command):
 			
 		return(false)
 
+## adds an item
 func add_item(command):
 	var correct_args = arg_check(command, 1)
 	auto_close = true
@@ -368,7 +384,7 @@ func add_item(command):
 		log_text("Inventory: %s" % Global.Inventory)
 		return(true)
 	else:
-		log_text("Error: Bad argument type. Requires (string: valid item) Argument. List:%s" % str(Global.item_colors.keys()).replace(" ", "_"))
+		log_text("Error: Bad argument type. Requires (string: valid item) Argument. Use [color=gray]list 1[/color] to get item list.")
 		return(false)
 
 ## changes player class
@@ -381,10 +397,185 @@ func Cclass(command):
 		if command[1] in Global.class_list:
 			valid = true
 		if not valid:
-			log_text("Error: Bad argument type. Requires (string: valid class) Argument. List:%s" % str(Global.class_list))
+			log_text("Error: Bad argument type. Requires (string: valid class) Argument. Use [color=gray]list 2[/color] to get class list.")
 			return(false)
 		else:
 			player.get_parent().change_class(command[1])
+			return(true)
+	else:
+		return(false)
+
+## lists some lists
+func list(command):
+	var correct_args = arg_check(command, 1)
+	nc_clear()
+	
+	if correct_args:
+		if command[1] == "1":
+			var formatted_list = "\n[b]Items List[/b]"
+			for i in range(len(Global.item_colors.keys())):
+				formatted_list += "\n%s" % Global.item_colors.keys()[i].replace(" ", "_")
+			log_text(str(formatted_list))
+		elif command[1] == "2":
+			var formatted_list = "\n[b]Class List[/b]"
+			for i in range(len(Global.class_list)):
+				formatted_list += "\n%s" % Global.class_list[i]
+			log_text(str(formatted_list))
+		elif command[1] == "3":
+			var formatted_list = "\n[b]Enemies List[/b]"
+			for i in range(len(Global.enemies_list)):
+				formatted_list += "\n%s" % Global.enemies_list[i]
+			log_text(str(formatted_list))
+		elif command[1] == "4":
+			var formatted_list = "\n[b]Traits List[/b]"
+			for i in range(len(Global.trait_list)):
+				formatted_list += "\n%s" % Global.trait_list[i].replace(" ", "_")
+			log_text(str(formatted_list))
+		else:
+			log_text("Invalid list, input list command without arguments to see list arguments.")
+		return(true)
+	elif arg_check(command, 0, false):
+		log_text("Usage: Find lists.\nArgument Usage:\n1 - Items\n2 - Classes\n3 - Enemies\n4 - Traits")
+		return(false)
+	else:
+		log_text("Error: Bad argument amount. Requires (Int: list ID) argument.")
+		return(false)
+
+## Sets the health of the player
+func set_xp(command):
+	var correct_args = arg_check(command, 1)
+	auto_close = true
+
+	if correct_args:
+		var valid = command[1].is_valid_int()
+		if not valid:
+			log_text("Error: Bad argument type. Requires (Positive int: amount) Argument.")
+			return(false)
+		else:
+			Global.player_XP = int(command[1])
+			return(true)
+	else:
+		return(false)
+
+## changes something
+func change(command):
+	var correct_args = arg_check(command, 2)
+	auto_close = true
+	
+	log_text("[color=red]WARNING!! USING THIS COMMAND MAY CAUSE BUGS. USE WITH CAUTION.[/color]")
+	var change_inputs = ["power", "crit_rate", "crit_damage", "str", "dex", "int", "agi", "def", "dpen", "regen", "sregen", "jumps", "reset 0"]
+	
+	if correct_args:
+		var valid = command[2].is_valid_int()
+		
+		if not valid:
+			log_text("Error: Bad argument type. Requires (Str: change input, Int: amount) arguments.")
+			return(false)
+		else:
+			if command[1] == "power":
+				change_saves[0] = int(command[2]) - (Global.power - Global.bonus_power)
+				Global.bonus_power = int(command[2]) - (Global.power - Global.bonus_power)
+				log_text("Power set to %s" % command[2])
+
+			elif command[1] == "crit_rate":
+				change_saves[1] = int(command[2]) - (Global.crit_chance - Global.crit_chance_adds)
+				Global.crit_chance_adds = int(command[2]) - (Global.crit_chance - Global.crit_chance_adds)
+				log_text("Crit rate set to %s" % command[2])
+
+			elif command[1] == "crit_damage":
+				change_saves[2] = float(command[2])/100 - (Global.crit_damage - Global.crit_damage_adds) 
+				Global.crit_damage_adds = float(command[2])/100 - (Global.crit_damage - Global.crit_damage_adds) 
+				log_text("Crit damage set to %s" % command[2])
+
+			elif command[1] == "str":
+				change_saves[3] = int(command[2]) - (Global.strength - Global.bonus_strength)
+				Global.bonus_strength = int(command[2]) - (Global.strength - Global.bonus_strength)
+				log_text("Str set to %s" % command[2])
+
+			elif command[1] == "dex":
+				change_saves[4] = int(command[2]) - (Global.dexterity - Global.bonus_dexterity)
+				Global.bonus_dexterity = int(command[2]) - (Global.dexterity - Global.bonus_dexterity)
+				log_text("Dex set to %s" % command[2])
+
+			elif command[1] == "int":
+				change_saves[5] = int(command[2]) - (Global.intellect - Global.bonus_intellect)
+				Global.bonus_intellect = int(command[2]) - (Global.intellect - Global.bonus_intellect)
+				log_text("Int set to %s" % command[2])
+
+			elif command[1] == "agi":
+				change_saves[6] = int(command[2]) - (Global.agility - Global.bonus_agility)
+				Global.bonus_agility = int(command[2]) - (Global.agility - Global.bonus_agility)
+				log_text("Int set to %s" % command[2])
+
+			elif command[1] == "def":
+				change_saves[7] = int(command[2]) - (Global.defense - Global.bonus_defense)
+				Global.bonus_defense = int(command[2]) - (Global.defense - Global.bonus_defense)
+				log_text("Defenese set to %s" % command[2])
+
+			elif command[1] == "dpen":
+				change_saves[8] = int(command[2]) - (Global.defense_penetration - Global.defense_penetration_adds)
+				Global.defense_penetration_adds = int(command[2]) - (Global.defense_penetration - Global.defense_penetration_adds)
+				log_text("Defenese Penetration set to %s" % command[2])
+
+			elif command[1] == "regen":
+				change_saves[9] = int(command[2]) - (Global.health_regen_value - Global.bonus_health_regen)
+				Global.bonus_health_regen = int(command[2]) - (Global.health_regen_value - Global.bonus_health_regen)
+				log_text("Health Regen set to %s%%" % command[2])
+
+			elif command[1] == "sregen":
+				change_saves[10] = Global.stamina_regen_multi - 1
+				Global.stamina_regen_multi = int(command[2])
+				log_text("Stamina Regen multi set to %s" % command[2])
+
+			elif command[1] == "jumps":
+				change_saves[11] = int(command[2]) - (Global.max_jumps - Global.jump_adds)
+				Global.jump_adds = int(command[2]) - (Global.max_jumps - Global.jump_adds)
+				log_text("Max jumps set to %s" % command[2])
+
+			elif command[1] == "reset" and command[2] == "0":
+				Global.bonus_power -= change_saves[0]
+				Global.crit_chance_adds -= change_saves[1]
+				Global.crit_damage_adds -= change_saves[2]
+				Global.bonus_strength -= change_saves[3]
+				Global.bonus_dexterity -= change_saves[4]
+				Global.bonus_intellect -= change_saves[5]
+				Global.bonus_agility -= change_saves[6]
+				Global.bonus_defense -= change_saves[7]
+				Global.defense_penetration_adds -= change_saves[8]
+				Global.bonus_health_regen -= change_saves[9]
+				Global.stamina_regen_multi -= change_saves[10]
+				Global.jump_adds -= change_saves[11]
+				change_saves = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+			else:
+				log_text("input for change not found. Enter no arguments for help.")
+			return(true)
+	elif arg_check(command, 0, false):
+		log_text("Error: Requires (Str: change input, Int: amount) arguments.\nChange inputs: %s" % str(change_inputs))
+		return(false)
+	else:
+		log_text("Error: Bad argument type. Requires (Str: change input, Int: amount) arguments.")
+		return(false)
+
+## sets trait
+func set_trait(command):
+	var correct_args = arg_check(command, 1)
+	auto_close = true
+	
+	var formatted_list = []
+	
+	for i in range(len(Global.trait_list)):
+		formatted_list.append(Global.trait_list[i].replace(" ", "_"))
+	
+	if correct_args:
+		var valid = false
+		if command[1] in formatted_list:
+			valid = true
+		if not valid:
+			log_text("Error: Bad argument type. Requires (string: valid trait) Argument. Use [color=gray]list 4[/color] to get trait list.")
+			return(false)
+		else:
+			player.get_parent().change_trait(command[1].replace("_", " "))
 			return(true)
 	else:
 		return(false)

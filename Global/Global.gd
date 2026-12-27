@@ -15,8 +15,8 @@ var death_position
 var player_class := "brawler"
 var class_list = ["brawler", "needle", "reaper", "paladin", "shadow", "deadeye", "lightning"]
 
-var player_trait := "none"
-var trait_list = ["none"]
+var player_trait := "None"
+var trait_list = ["None", "Get up!", "Regenerator", "Gambler"]
 
 var player_XP := 0
 
@@ -92,6 +92,8 @@ var item_colors := {"Bone Fragment": "white", "Glasses": "coral", "Orange Slime"
 "Weapon Parts": "lawn_green", "Shadow Essence": "red", "Essence of Fire": "red", "Soul of Darkness": "black",
 "Basement Key": "purple", "Essence of Regret": "coral"}
 
+var enemies_list = ["nerd", "merchant", "skelebone", "sir blob", "undead ranger", "undead warrior", "chomper", "nell", "odon", "gray bird", "shadow hand", "mourning ghoul", "patchworked", "undead rogue"]
+
 var Gravity := 50
 var stun_time := 0
 var Souls = 0
@@ -100,6 +102,7 @@ func reset_stats():
 	floors = 0
 	
 	player_class = "brawler"
+	player_trait = "None"
 	player_XP = 0
 	
 	max_jumps = 1
@@ -378,7 +381,8 @@ func check_class():
 		class_stats_lightning()
 	elif player_class == "draco":
 		class_stats_draco()
-		
+	
+	health_regen_value = 15.0 + bonus_health_regen
 
 func cursor():
 	if Input.is_action_pressed("left_click"):

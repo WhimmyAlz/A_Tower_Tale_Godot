@@ -25,3 +25,6 @@ offset_top = 100.0
 offset_right = 1000.0
 offset_bottom = 1100.0
 theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+bbcode_enabled = true
