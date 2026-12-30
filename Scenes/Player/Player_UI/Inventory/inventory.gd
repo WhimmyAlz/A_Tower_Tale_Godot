@@ -61,9 +61,9 @@ func update_item_inventory():
 func update_trait_description():
 	var description = "[b]Trait - %s[/b]\n" % Global.player_trait
 	if Global.player_trait == "None":
-		description += "Lol you ain't got nothing.\n\nPerks: literally nothing bro what do you expect? +100 strength? Nah, that is for people that has something."
+		description += "Lol you ain't got nothing.\n\nPerks: non-summoned enemies have a 2% chance to drop a trait stick. (cuz I felt bad)."
 	elif Global.player_trait == "Get up!":
-		description += "\"You can't keep me down!\" - You [font_size=12](Probably)[/font_size]\n\nPerks:Your stun time cannot go beyond 0.5s."
+		description += "\"You can't keep me down!\" - You [font_size=12](Probably)[/font_size]\n\nPerks: Your stun time cannot go beyond 0.5s."
 	elif Global.player_trait == "Regenerator":
 		description += "...\n\nPerks:\n+15% flat health regen"
 	elif Global.player_trait == "Gambler":
@@ -72,6 +72,8 @@ func update_trait_description():
 		description += "...\n\nPerks:\n+15 power\n-5 defense\n-50% stun time"
 	elif Global.player_trait == "Fatigue Maxxing":
 		description += "max max max max max\n\nPerks: +2 power for 7s each time you spend 50 stamina. Maxes out at 15 stacks."
+	elif Global.player_trait == "Glass Tank":
+		description += "...\n\nPerks: +5 max health for every defense point below 20"
 	$Trait/Trait_label.text = description
 
 func _ready() -> void:

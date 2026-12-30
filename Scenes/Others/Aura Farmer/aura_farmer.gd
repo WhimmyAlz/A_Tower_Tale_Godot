@@ -39,20 +39,24 @@ func action(val):
 			$Dialogue.update_texts("Trait help huh?", ["yea"])
 			action_id = "trait help"
 		elif action_id == "trait help":
-			$Dialogue.update_texts("", ["Nevermind..."])
-			action_id = "trait helping"
-			$Dialogue/BoxContainer.visible = true
-			for i in range(len(Global.trait_Inventory)):
-				var button = preload("res://Scenes/Others/Aura Farmer/trait_button.tscn").instantiate()
-				button.set_button_text(Global.trait_Inventory.keys()[i])
-				$Dialogue/BoxContainer.add_child(button)
+			if not Global.trait_Inventory.is_empty():
+				$Dialogue.update_texts("", ["Nevermind..."])
+				action_id = "trait helping"
+				$Dialogue/BoxContainer.visible = true
+				for i in range(len(Global.trait_Inventory)):
+					var button = preload("res://Scenes/Others/Aura Farmer/trait_button.tscn").instantiate()
+					button.set_button_text(Global.trait_Inventory.keys()[i])
+					$Dialogue/BoxContainer.add_child(button)
+			else:
+				$Dialogue.update_texts("You don't have any trait sticks.", ["Oh oops."])
+				action_id = "..."
 		elif action_id == "damn.." or action_id == "..." or action_id == "trait helping":
 			_on_area_2d_body_exited(player)
 			$EToInteract.visible = true
 			entered = true
 	elif val == 2:
 		if action_id == "":
-			$Dialogue.update_texts("Nah, who the hell is YOU. lil bro.", ["damn.. my bad."])
+			$Dialogue.update_texts("You got the right to say that?", ["damn.. my bad."])
 			action_id = "damn.."
 	elif val == 3:
 		if action_id == "":

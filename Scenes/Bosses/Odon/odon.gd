@@ -60,7 +60,7 @@ func move(animation):
 func on_death():
 	if death_rewards == 1:
 		player.gain_xp(randi_range(xp_range[0], xp_range[1]))
-		check_class_misc()
+		check_death_misc()
 		player.add_item("Bone Fragment", randi_range(15, 18))
 		player.add_item("Weapon Parts", randi_range(2, 4))
 		player.add_item("Essence of Regret", randi_range(10, 12))

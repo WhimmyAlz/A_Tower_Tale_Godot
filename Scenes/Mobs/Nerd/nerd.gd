@@ -71,7 +71,7 @@ func on_death():
 			player.add_item("Weapon Parts", 1)
 		if 50 >= randi_range(1, 100):
 			player.add_item("Glasses", 1)
-		check_class_misc()
+		check_death_misc()
 	death_rewards = 0
 	queue_free()
 

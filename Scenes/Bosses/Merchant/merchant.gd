@@ -104,7 +104,7 @@ func on_death():
 		player.add_item("Basement Key", 1, Color.PURPLE)
 		player.add_item("Shadow Essence", randi_range(12, 17))
 		player.add_trait()
-		check_class_misc()
+		check_death_misc()
 	death_rewards = 0
 	queue_free()
 

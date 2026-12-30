@@ -42,7 +42,6 @@ func update_hp_bar():
 func health_regen():
 	if regen_amount > 0 and Global.health < Global.max_health and regen_cooldown_time == 0:
 		Global.health += 1
-		update_hp_bar()
 		regen_amount -= 1
 		if quick_regen:
 			regen_cooldown_time = 3
@@ -231,7 +230,7 @@ func take_damage(value, defense_pen, color = Color.WHITE_SMOKE):
 	if Global.health <= 0:
 		pre_death_check()
 
-	if Global.health <= 0:
+	if Global.health <= 0 and get_status_effect().halo_time == 0:
 		on_death()
 
 func pre_death_check():
@@ -381,6 +380,7 @@ func _ready() -> void:
 	player_movement() # calls player movement function 
 	vert_velocities() # calls player vertical movement function
 	Global.stun_time = 120
+	Global.player = self
 	get_tree().current_scene.get_node("UI Containers").make_text("Time to conquer this tower...", "sky_blue")
 
 func zoom_out():

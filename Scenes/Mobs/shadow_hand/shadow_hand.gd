@@ -26,7 +26,7 @@ func move(animation):
 func on_death():
 	if death_rewards == 1:
 		player.gain_xp(randi_range(xp_range[0], xp_range[1]))
-		check_class_misc()
+		check_death_misc()
 	death_rewards = 0
 	queue_free()
 

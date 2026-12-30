@@ -6,6 +6,10 @@ var gore = null
 var mobile_controls = false
 var difficulty = "normal"
 
+var player
+
+signal variable_changed(variable, val)
+
 var floors := 0
 
 var instant_chat = false
@@ -16,8 +20,8 @@ var player_class := "brawler"
 var class_list = ["brawler", "needle", "reaper", "paladin", "shadow", "deadeye", "lightning"]
 
 var player_trait := "None"
-var trait_list = ["None", "Get up!", "Regenerator", "Gambler", "Arrogance", "Fatigue Maxxing"]
-var non_conditional_traits = ["Get up!", "Regenerator", "Gambler", "Arrogance", "Fatigue Maxxing"]
+var trait_list = ["None", "Get up!", "Regenerator", "Gambler", "Arrogance", "Fatigue Maxxing", "Glass Tank"]
+var non_conditional_traits = ["Get up!", "Regenerator", "Gambler", "Arrogance", "Fatigue Maxxing", "Glass Tank"]
 
 var player_XP := 0
 
@@ -42,12 +46,25 @@ var bonus_dexterity := 0
 var bonus_intellect := 0
 
 var power := 0 # damage % is based on this
-var defense := 0 # reduces damage by 1 (min 1)
+var defense := 0: # reduces damage by 1 (min 1)
+	set(val):
+		defense = val
+		variable_changed.emit("defense", val)
+
 var defense_penetration := 0 # ignores X amount of defense
 var max_stamina := 1.0
 var stamina := 1.0
-var max_health := 100.0
-var health := 100.0
+var max_health := 100.0:
+	set(val):
+		max_health = val
+		variable_changed.emit("max_health", val)
+
+var health := 100.0:
+	set(val):
+		health = val
+		variable_changed.emit("health", val)
+
+var max_health_adds := 0
 var health_regen_value := 15.0 # % of max health healed naturally per floor
 var crit_chance := 0.0 # chance to land crit
 var crit_chance_adds := 0.0
@@ -92,10 +109,10 @@ var Inventory := {}
 var trait_Inventory := {}
 var item_colors := {"Bone Fragment": "white", "Glasses": "coral", "Orange Slime": "lawn_green", "Weapon Parts": "lawn_green", "Shadow Essence": "red", "Essence of Fire": "red", "Soul of Darkness": "black",
 "Basement Key": "purple", "Essence of Regret": "coral", "Trait Stick (Get up!)" : "lawn_green", "Trait Stick (Regenerator)" : "lawn_green", "Trait Stick (Gambler)" : "lawn_green", "Trait Stick (Arrogance)" : "lawn_green",
-"Trait Stick (Fatigue Maxxing)" : "lawn_green"}
+"Trait Stick (Fatigue Maxxing)" : "lawn_green", "Trait Stick (Glass Tank)" : "lawn_green"}
 
 var item_IDs = {"Bone Fragment" : 0, "Glasses" : 1, "Orange Slime" : 2, "Weapon Parts" : 3, "Shadow Essence" : 4, "Essence of Fire" : 5, "Soul of Darkness" : 6, "Basement Key" : 7, "Essence of Regret" : 8,
-"Trait Stick (Get up!)" : 9, "Trait Stick (Regenerator)" : 10, "Trait Stick (Gambler)" : 11, "Trait Stick (Arrogance)" : 12, "Trait Stick (Fatigue Maxxing)" : 13, 
+"Trait Stick (Get up!)" : 9, "Trait Stick (Regenerator)" : 10, "Trait Stick (Gambler)" : 11, "Trait Stick (Arrogance)" : 12, "Trait Stick (Fatigue Maxxing)" : 13, "Trait Stick (Glass Tank)" : 14,
 }
 
 var enemies_list = ["nerd", "merchant", "skelebone", "sir blob", "undead ranger", "undead warrior", "chomper", "nell", "odon", "gray bird", "shadow hand", "mourning ghoul", "patchworked", "undead rogue"]
@@ -103,6 +120,8 @@ var enemies_list = ["nerd", "merchant", "skelebone", "sir blob", "undead ranger"
 var Gravity := 50
 var stun_time := 0
 var Souls = 0
+
+
 
 func reset_stats():
 	floors = 0
@@ -136,6 +155,7 @@ func reset_stats():
 	max_stamina = 1
 	stamina = 1
 	max_health = 1
+	max_health_adds = 0
 	health = 1
 	health_regen_value = 15
 	crit_chance = 0
@@ -188,15 +208,15 @@ func class_stats_brawler():
 	player_spd = round((0.2 * agility) * (1 + speed_multi))
 	player_weight = 25
 
-	max_health = 300
-	max_stamina = 110
-
 	power = 18 + bonus_power
 	crit_chance = 5 + crit_chance_adds
 	crit_damage = 1.25 + crit_damage_adds
 	defense = 5 + bonus_defense
 	defense_penetration = 0 + defense_penetration_adds
-	
+
+	max_health = 300 + max_health_adds
+	max_stamina = 110
+
 	strength = 24 + bonus_strength
 	agility = 60 + bonus_agility
 	dexterity = 6 + bonus_dexterity
@@ -212,15 +232,15 @@ func class_stats_needle():
 	player_spd = round((0.2 * agility) * (1 + speed_multi))
 	player_weight = 15
 
-	max_health = 210
-	max_stamina = 180
-
 	power = 20 + bonus_power
 	crit_chance = 18 + crit_chance_adds
 	crit_damage = 1.5 + crit_damage_adds
 	defense = 0 + bonus_defense
 	defense_penetration = 5 + defense_penetration_adds
-	
+
+	max_health = 210 + max_health_adds
+	max_stamina = 180
+
 	strength = 8 + bonus_strength
 	agility = 75 + bonus_agility
 	dexterity = 30 + bonus_dexterity
@@ -236,15 +256,15 @@ func class_stats_reaper():
 	player_spd = round((0.2 * agility) * (1 + speed_multi))
 	player_weight = 20
 
-	max_health = 250
-	max_stamina = 250
-
 	power = 20 + bonus_power + int(0.5 * Souls)
 	crit_chance = 10 + crit_chance_adds
 	crit_damage = 1.25 + crit_damage_adds
 	defense = 0 + bonus_defense
 	defense_penetration = 0 + defense_penetration_adds + int(0.25 * Souls)
-	
+
+	max_health = 250 + max_health_adds
+	max_stamina = 250
+
 	strength = 15 + bonus_strength
 	agility = 70 + bonus_agility + int(Souls * 0.25)
 	dexterity = 25 + bonus_dexterity
@@ -260,15 +280,15 @@ func class_stats_paladin():
 	player_spd = round((0.2 * agility) * (1 + speed_multi))
 	player_weight = 40
 
-	max_health = 350
-	max_stamina = 200
-
 	power = 20 + bonus_power
 	crit_chance = 2 + crit_chance_adds
 	crit_damage = 1.25 + crit_damage_adds
 	defense = 10 + bonus_defense
 	defense_penetration = 0 + defense_penetration_adds
-	
+
+	max_health = 350 + max_health_adds
+	max_stamina = 200
+
 	strength = 20 + bonus_strength
 	agility = 45 + bonus_agility
 	dexterity = 1 + bonus_dexterity
@@ -284,15 +304,16 @@ func class_stats_shadow():
 	player_spd = round((0.2 * agility) * (1 + speed_multi))
 	player_weight = 15
 
-	max_health = 245
-	max_stamina = 160
-
 	power = 30 + bonus_power
 	crit_chance = 10 + crit_chance_adds
 	crit_damage = 1.25 + crit_damage_adds
 	defense = 1 + bonus_defense
 	defense_penetration = 10 + defense_penetration_adds
-	
+
+	max_health = 245 + max_health_adds
+	max_stamina = 160
+
+
 	strength = 10 + bonus_strength
 	agility = 75 + bonus_agility
 	dexterity = 25 + bonus_dexterity
@@ -308,15 +329,15 @@ func class_stats_deadeye():
 	player_spd = round((0.2 * agility) * (1 + speed_multi))
 	player_weight = 12
 
-	max_health = 220
-	max_stamina = 150
-
 	power = 20 + bonus_power
 	crit_chance = 20 + crit_chance_adds
 	crit_damage = 1.25 + crit_damage_adds
 	defense = 0 + bonus_defense
 	defense_penetration = 0 + defense_penetration_adds
-	
+
+	max_health = 220 + max_health_adds
+	max_stamina = 150
+
 	strength = 6 + bonus_strength
 	agility = 63 + bonus_agility
 	dexterity = 26 + bonus_dexterity
@@ -332,15 +353,16 @@ func class_stats_lightning():
 	player_spd = round((0.2 * agility) * (1 + speed_multi))
 	player_weight = 18
 
-	max_health = 230
-	max_stamina = 200
-
 	power = 30 + bonus_power
 	crit_chance = 8 + crit_chance_adds
 	crit_damage = 1.25 + crit_damage_adds
 	defense = 0 + bonus_defense
 	defense_penetration = 0 + defense_penetration_adds
-	
+
+	max_health = 230 + max_health_adds
+	max_stamina = 200
+
+
 	strength = 8 + bonus_strength
 	agility = 80 + bonus_agility
 	dexterity = 16 + bonus_dexterity
@@ -356,14 +378,14 @@ func class_stats_draco():
 	player_spd = round((0.1 * agility) * (1 + speed_multi))
 	player_weight = 30
 
-	max_health = 250
-	max_stamina = 320
-
 	power = 35 + bonus_power
 	crit_chance = 0 + crit_chance_adds
 	crit_damage = 1.25 + crit_damage_adds
 	defense = 15
 	defense_penetration = 0 + defense_penetration_adds
+
+	max_health = 250 + max_health_adds
+	max_stamina = 320
 
 	strength = 4 + bonus_strength
 	agility = 70 + bonus_agility
@@ -396,10 +418,23 @@ func cursor():
 	if Input.is_action_just_released("left_click"):
 		Input.set_custom_mouse_cursor(cursor_normal, Input.CURSOR_ARROW, Vector2(8, 8))
 
+
+func on_var_changed(variable, _val):
+	if variable == "defense":
+		if player_trait == "Glass Tank":
+			max_health_adds = maxi(0, (20 - defense) * 5)
+
+	if variable == "max_health" or variable == "health":
+		if player != null:
+			player.update_hp_bar()
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	class_stats_brawler()
 	health = max_health
+	
+	if not variable_changed.is_connected(on_var_changed):
+		variable_changed.connect(on_var_changed)
 
 func _physics_process(_delta: float):
 	check_class()

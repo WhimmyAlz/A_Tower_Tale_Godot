@@ -288,7 +288,7 @@ bbcode_enabled = true
 text = "[b]Trait - None[/b]
 Lol you ain't got nothing.
 
-Perks: literally nothing bro what do you expect? +100 strength? Nah, that is for people that has something."
+Perks: non-summoned enemies have a 2% chance to drop a trait stick. (cuz I felt bad)."
 horizontal_alignment = 1
 
 [connection signal="animation_finished" from="stastList/statsListSprite" to="." method="_on_stats_list_sprite_animation_finished"]

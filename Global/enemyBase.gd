@@ -161,9 +161,12 @@ func take_damage(dmg, defense_pen, crit_chance = Global.crit_chance, color = Col
 	if crit:
 		return(true)
 
-func check_class_misc():
+func check_death_misc():
 	if Global.player_class == "reaper":
 		Global.Souls += 1
+	if Global.player_trait == "None":
+		if 2 >= randi_range(1, 100):
+			player.add_trait()
 
 func take_knockback(kb, dir):
 	self.velocity.x += kb * dir * 100 # 100 cuz kb too weak otherwise (want to use lower values)
