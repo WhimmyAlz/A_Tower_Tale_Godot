@@ -29,9 +29,9 @@ func on_death():
 		check_class_misc()
 		player.add_item("Bone Fragment", randi_range(5,8))
 		if 15 >= randi_range(1, 100):
-			player.add_item("Weapon Parts", 1, Color.LAWN_GREEN)
+			player.add_item("Weapon Parts", 1)
 		if 99 >= randi_range(1, 100):
-			player.add_item("Essence of Regret", randi_range(1, 3), Color.CORAL)
+			player.add_item("Essence of Regret", randi_range(1, 3))
 	death_rewards = 0
 	queue_free()
 

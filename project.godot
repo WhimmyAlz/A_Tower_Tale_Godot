@@ -39,6 +39,7 @@ attackable=""
 walls=""
 merchant=""
 ground=""
+portal_despawned=""
 
 [input]
 

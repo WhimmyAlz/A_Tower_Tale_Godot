@@ -68,9 +68,9 @@ func on_death():
 		if Global.ultimate_attack == 0 and 10 >= randi_range(1, 100):
 			player.unlock_ultimate()
 		if 15 >= randi_range(1, 100):
-			player.add_item("Weapon Parts", 1, Color.LAWN_GREEN)
+			player.add_item("Weapon Parts", 1)
 		if 50 >= randi_range(1, 100):
-			player.add_item("Glasses", 1, Color.CORAL)
+			player.add_item("Glasses", 1)
 		check_class_misc()
 	death_rewards = 0
 	queue_free()

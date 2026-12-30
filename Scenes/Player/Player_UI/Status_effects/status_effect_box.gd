@@ -34,6 +34,8 @@ func set_description():
 		description = "Quickly heals damage that has been dealt to you while active. The combined damage will be dealt to you at the end of the buff but reduced by the amount of retribution you have."
 	elif status == "Iframes":
 		description = "Attacks phase through you."
+	elif status == "Fatigue Maxxing":
+		description = "Gives you 2 power per stack."
 	$description/RichTextLabel.text = description
 
 func set_status(txt):

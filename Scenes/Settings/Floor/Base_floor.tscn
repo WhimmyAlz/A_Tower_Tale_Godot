@@ -136,3 +136,5 @@ offset_right = 905.0
 offset_bottom = 754.0
 mouse_filter = 2
 alignment = 2
+
+[node name="Misc" type="Node2D" parent="." unique_id=1626948089]

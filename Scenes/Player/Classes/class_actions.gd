@@ -6,9 +6,16 @@ var player_class = Global.player_class
 var animation
 var hat
 
+var start_stam
+var stam_usage = 0
+
 @onready var prog_bars = $"../../Non Attached UI Elements/Prog_Bars"
 
 @onready var player = get_parent()
+
+func stam_usage_check():
+	if start_stam - Global.stamina > 0:
+		stam_usage += start_stam - Global.stamina
 
 func set_class_items():
 	player_class = Global.player_class
@@ -75,28 +82,38 @@ func get_description():
 
 func attack_1():
 	if Input.is_action_pressed("attack 1") and Global.stun_time == 0 and Global.attack1t == 0 and not player.get_attacking() and Global.player_attacks >= 1:
+		start_stam = Global.stamina
 		class_node.init_attack_1()
 		prog_bars.Update_STAM()
+		stam_usage_check()
 
 func attack_2():
 	if Input.is_action_pressed("attack 2") and Global.stun_time == 0 and Global.attack2t == 0 and not player.get_attacking() and Global.player_attacks >= 2:
+		start_stam = Global.stamina
 		class_node.init_attack_2()
 		prog_bars.Update_STAM()
+		stam_usage_check()
 
 func attack_3():
 	if Input.is_action_pressed("attack 3") and Global.stun_time == 0 and Global.attack3t == 0 and not player.get_attacking() and Global.player_attacks >= 3:
+		start_stam = Global.stamina
 		class_node.init_attack_3()
 		prog_bars.Update_STAM()
+		stam_usage_check()
 
 func attack_4():
 	if Input.is_action_pressed("attack 4") and Global.stun_time == 0 and Global.attack4t == 0 and not player.get_attacking() and Global.player_attacks >= 4:
+		start_stam = Global.stamina
 		class_node.init_attack_4()
 		prog_bars.Update_STAM()
+		stam_usage_check()
 
 func attack_5():
 	if Input.is_action_pressed("attack 5") and Global.stun_time == 0 and Global.attack5t == 0 and not player.get_attacking() and Global.player_attacks >= 5:
+		start_stam = Global.stamina
 		class_node.init_attack_5()
 		prog_bars.Update_STAM()
+		stam_usage_check()
 
 func ultimate():
 	if Input.is_action_pressed("ultimate") and Global.ultimatet == 0 and Global.ultimate_charge == 1000 and not player.get_attacking() and Global.ultimate_attack == 1:
@@ -129,8 +146,12 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	
-	hat_animations()
+	if Global.player_trait == "Fatigue Maxxing":
+		if stam_usage >= 50:
+			$"../../Non Attached UI Elements/Status_effects".add_maxxing()
+			stam_usage -= 50
 	
+	hat_animations()
 	attack_1()
 	attack_2()
 	attack_3()

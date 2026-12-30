@@ -90,8 +90,9 @@ func on_death():
 		player.gain_xp(randi_range(xp_range[0], xp_range[1]))
 		check_class_misc()
 		player.add_item("Bone Fragment", randi_range(35, 48))
-		player.add_item("Shadow Essence", randi_range(9, 14), Color.RED)
-		player.add_item("Essence of Regret", randi_range(36, 40), Color.CORAL)
+		player.add_item("Shadow Essence", randi_range(9, 14))
+		player.add_item("Essence of Regret", randi_range(36, 40))
+		player.add_trait()
 	death_rewards = 0
 	boss_bar.queue_free()
 	queue_free()

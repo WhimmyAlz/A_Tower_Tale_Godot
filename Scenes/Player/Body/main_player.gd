@@ -1,7 +1,7 @@
 extends Node2D
 
 var screenshake_time = -1
-var shop_opened = false
+var hidden_UI = false
 
 func get_body():
 	return($PlayerBody)
@@ -32,6 +32,7 @@ func change_class(cls):
 	Global.attack5t = 0
 	Global.ultimatet = 0
 	Global.player_class = cls
+	$PlayerBody.attacking = false
 
 	Global.check_class()
 	Global.stamina = Global.max_stamina
@@ -43,24 +44,34 @@ func change_trait(trt):
 	# removes previous trait buff
 	if Global.player_trait == "Regenerator":
 		Global.bonus_health_regen -= 15.0
+
 	elif Global.player_trait == "Gambler":
 		Global.crit_chance_adds += 8
 		Global.crit_damage_adds -= 0.45
-	
+
+	elif Global.player_trait == "Arrogance":
+		Global.bonus_power -= 15
+		Global.bonus_defense += 5
 
 	Global.player_trait = trt
 	
 	# adds new trait buff
 	if trt == "Regenerator":
 		Global.bonus_health_regen += 15.0
+
 	elif Global.player_trait == "Gambler":
 		Global.crit_chance_adds -= 8
 		Global.crit_damage_adds += 0.45
-	
+
+	elif Global.player_trait == "Arrogance":
+		Global.bonus_power += 15
+		Global.bonus_defense -= 5
+
+
 	$"Non Attached UI Elements/Inventory".update_trait_description()
 
-func set_shop_opened(val = true):
-	shop_opened = val
+func hide_attack_UI(val = true):
+	hidden_UI = val
 	$"Non Attached UI Elements/MoveList".ignore_filter(val)
 
 func change_zoom(val):

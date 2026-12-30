@@ -62,9 +62,10 @@ func on_death():
 		player.gain_xp(randi_range(xp_range[0], xp_range[1]))
 		check_class_misc()
 		player.add_item("Bone Fragment", randi_range(15, 18))
-		player.add_item("Weapon Parts", randi_range(2, 4), Color.LAWN_GREEN)
-		player.add_item("Essence of Regret", randi_range(10, 12), Color.CORAL)
+		player.add_item("Weapon Parts", randi_range(2, 4))
+		player.add_item("Essence of Regret", randi_range(10, 12))
 		get_tree().current_scene.get_node("UI Containers").make_text("Do not break the seal...", "peru")
+		player.add_trait()
 	death_rewards = 0
 	boss_bar.queue_free()
 	queue_free()

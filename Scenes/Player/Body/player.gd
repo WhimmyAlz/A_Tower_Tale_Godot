@@ -254,13 +254,19 @@ func take_stun(stun_time):
 	var status_effects = get_parent().get_status_effect()
 	var shock_stacks = status_effects.get_shock()
 	var new_stun = false
+	
+	var stun_multi = 1
+	
+	if Global.player_trait == "Arrogance":
+		stun_multi = 0.5
+	
 	if Global.stun_time == 0:
 		new_stun = true
 	# checks if player has shocks or is stunned to apply extra stun if shocked
 	if shock_stacks == 0 or Global.stun_time == 0: 
-		Global.stun_time = stun_time
+		Global.stun_time = int(stun_time * stun_multi)
 	else:
-		Global.stun_time += int(stun_time * shock_stacks/100)
+		Global.stun_time += int(stun_time * stun_multi * shock_stacks/100)
 
 	# Creates a stunned status box
 	if new_stun:
@@ -282,17 +288,52 @@ func gain_stamina(value):
 		Global.stamina = minf(Global.stamina + value, Global.max_stamina)
 		$"../Non Attached UI Elements/Prog_Bars".Update_STAM()
 
-func add_item(item, amount=1, color=Color.WHITE):
-	if item not in Global.Inventory:
-		Global.Inventory[item] = int(amount)
-	else:
-		Global.Inventory[item] += int(amount)
+func add_item(item, amount=1):
+	if item in Global.item_IDs:
 	
-	Global.Inventory.sort()
-	var notifier = preload("res://Scenes/Player/Player_UI/Notifiers/notification.tscn").instantiate()
-	notifier.set_text("%d %s" % [amount, item], color)
-	$"../Non Attached UI Elements/Inventory".update_item_inventory()
-	$"../Non Attached UI Elements/Notifiers/container".add_child(notifier)
+		var item_pluralizable = [0, 7] # uses item ids
+		var item_formatted = item
+		
+		if Global.item_IDs[item] in item_pluralizable:
+			if amount > 1:
+				item_formatted += "s"
+		
+		if item not in Global.Inventory:
+			Global.Inventory[item] = int(amount)
+		else:
+			Global.Inventory[item] += int(amount)
+		
+		Global.Inventory.sort()
+		var notifier = preload("res://Scenes/Player/Player_UI/Notifiers/notification.tscn").instantiate()
+		notifier.set_text("%d %s" % [amount, item_formatted], Color(Global.item_colors[item]))
+		$"../Non Attached UI Elements/Inventory".update_item_inventory()
+		$"../Non Attached UI Elements/Notifiers/container".add_child(notifier)
+
+func add_trait(item="RANDOM", amount=1):
+
+	var trait_
+
+	if item == "RANDOM":
+		trait_ = Global.non_conditional_traits[randi_range(0, len(Global.non_conditional_traits)-1)]
+	else:
+		trait_ = item
+
+	var formatted_item = "Trait Stick (%s)" % trait_
+	
+	if formatted_item in Global.item_IDs:
+		if formatted_item not in Global.Inventory:
+			Global.Inventory[formatted_item] = int(amount)
+			Global.trait_Inventory[trait_] = int(amount)
+		else:
+			Global.Inventory[formatted_item] += int(amount)
+			Global.trait_Inventory[trait_] += int(amount)
+		
+		Global.Inventory.sort()
+		var notifier = preload("res://Scenes/Player/Player_UI/Notifiers/notification.tscn").instantiate()
+		notifier.set_text("%d %s" % [amount, formatted_item], Color(Global.item_colors[formatted_item]))
+		$"../Non Attached UI Elements/Inventory".update_item_inventory()
+		$"../Non Attached UI Elements/Notifiers/container".add_child(notifier)
+
 
 func check_item(item, amount=1):
 	if item in Global.Inventory:
@@ -302,9 +343,30 @@ func check_item(item, amount=1):
 
 func remove_item(item, amount=1):
 	Global.Inventory[item] -= int(amount)
-	$"../Non Attached UI Elements/Inventory".update_item_inventory()
+	
 	if Global.Inventory[item] == 0:
 		Global.Inventory.erase(item)
+	
+	$"../Non Attached UI Elements/Inventory".update_item_inventory()
+
+func remove_trait(item, amount=1):
+	
+	var trait_ = item
+
+	var formatted_item = "Trait Stick (%s)" % trait_
+	
+	Global.Inventory[formatted_item] -= int(amount)
+	
+	Global.trait_Inventory[item] -= int(amount)
+	
+	if Global.Inventory[formatted_item] == 0:
+		Global.Inventory.erase(formatted_item)
+	
+	$"../Non Attached UI Elements/Inventory".update_item_inventory()
+	
+	if Global.trait_Inventory[trait_] == 0:
+		Global.trait_Inventory.erase(trait_)
+
 
 func stamina_regen():
 	if Global.stamina < Global.max_stamina:
@@ -334,7 +396,7 @@ func _physics_process(_delta: float):
 		stamina_regen()
 	health_regen()
 	check_free()
-
+	
 	# Movement functions
 	player_friction() # calls friction function 
 	player_movement() # calls player movement function 

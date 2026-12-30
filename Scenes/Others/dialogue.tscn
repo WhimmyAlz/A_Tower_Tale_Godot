@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://d2w0x52mu1b5d"]
+
+[ext_resource type="Script" uid="uid://b1kmah8kk1rg6" path="res://Scenes/Others/dialogue.gd" id="1_6o6ot"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ewvs"]
+bg_color = Color(0, 0, 0, 0.78431374)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6o6ot"]
+bg_color = Color(0, 0, 0, 0.78431374)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m8dan"]
+bg_color = Color(0, 0, 0, 0.78431374)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3wv1"]
+bg_color = Color(0, 0, 0, 0.78431374)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="Dialogue" type="Control" unique_id=2062575769]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -26.0
+offset_right = -1000.0
+offset_bottom = -1239.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_6o6ot")
+
+[node name="Main_dialogue" type="Panel" parent="." unique_id=1229213439]
+layout_mode = 0
+offset_right = 2000.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1ewvs")
+
+[node name="mainText" type="RichTextLabel" parent="Main_dialogue" unique_id=751130563]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 1985.0
+offset_bottom = 390.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 42
+theme_override_font_sizes/bold_font_size = 42
+bbcode_enabled = true
+text = "Wayyyy too much yapping for me to test if I can still fit a reasonable amount of text here or not but probably since this textbox is massive so if I can't then that would just be awakard and a huge waste of space otherwise ebut its fine because it looks like it will be able to fit a good amount of text so no worries [b] Quick test on the bold font too[/b]"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="name" type="RichTextLabel" parent="Main_dialogue" unique_id=2062399832]
+layout_mode = 0
+offset_left = 21.0
+offset_top = -82.0
+offset_right = 1100.0
+offset_bottom = -12.0
+theme_override_font_sizes/bold_font_size = 64
+bbcode_enabled = true
+text = "[b]SAMPLE NAME"
+scroll_active = false
+vertical_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=847694215]
+layout_mode = 0
+offset_top = 420.0
+offset_right = 2000.0
+offset_bottom = 620.0
+
+[node name="Button1" type="Button" parent="HBoxContainer" unique_id=880399229]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_6o6ot")
+
+[node name="button1text" type="RichTextLabel" parent="HBoxContainer/Button1" unique_id=770995124]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 662.0
+offset_bottom = 190.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "A quick test to see how much I can reasonably fit onto the button without making it seem stuffy and still look decently good but enough to write."
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=1666888032]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_m8dan")
+
+[node name="button2text" type="RichTextLabel" parent="HBoxContainer/Button2" unique_id=892216520]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 55.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button3" type="Button" parent="HBoxContainer" unique_id=1295338334]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_f3wv1")
+
+[node name="button3text" type="RichTextLabel" parent="HBoxContainer/Button3" unique_id=1651390908]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 55.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="HBoxContainer/Button1" to="." method="_on_button_1_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button3" to="." method="_on_button_3_pressed"]

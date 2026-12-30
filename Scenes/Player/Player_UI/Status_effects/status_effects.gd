@@ -45,6 +45,10 @@ var bleed_tick_delay = 0
 var deathmark_stacks = 0.0
 var deathmark_tick_delay = 0
 
+var maxxing_stacks = 0
+var maxxing_tick_delay = 0
+
+
 var iframes = false
 var iframes_time = 0
 
@@ -259,6 +263,21 @@ func inflict_deathmark(stacks):
 			init_status_box("Deathmark", deathmark_stacks, deathmark_tick_delay, Color.DARK_RED)
 		set_status_font_size("Deathmark", 40)
 
+func add_maxxing():
+	if maxxing_stacks < 15:
+		maxxing_tick_delay = 420
+		if maxxing_stacks > 0:
+			maxxing_stacks = maxxing_stacks + 1
+			Global.bonus_power += 2
+			update_status_box("Fatigue Maxxing", maxxing_stacks, maxxing_tick_delay)
+			set_status_font_size("Fatigue Maxxing", 40)
+		else:
+			maxxing_stacks = maxxing_stacks + 1
+			Global.bonus_power += 2
+			init_status_box("Fatigue Maxxing", maxxing_stacks, maxxing_tick_delay, Color.WHITE)
+	else:
+		maxxing_tick_delay = 420
+
 
 func iframes_effect():
 	if iframes:
@@ -364,6 +383,14 @@ func deathmark_effects():
 	elif deathmark_tick_delay > 0:
 		deathmark_tick_delay -= 1
 
+func maxxing_effects():
+	update_status_box("Fatigue Maxxing", maxxing_stacks, maxxing_tick_delay)
+	if maxxing_stacks >= 1 and maxxing_tick_delay == 0:
+		Global.bonus_power -= 2 * maxxing_stacks
+		maxxing_stacks = 0
+	elif maxxing_tick_delay > 0:
+		maxxing_tick_delay -= 1
+
 func halo_effect():
 	if halo_time > 0:
 		player.velocity.y = -500
@@ -388,6 +415,7 @@ func _physics_process(_delta: float) -> void:
 	shock_effects()
 	bleed_effects()
 	deathmark_effects()
+	maxxing_effects()
 
 func shock_time_calc():
 	var shock_current = shock_stacks

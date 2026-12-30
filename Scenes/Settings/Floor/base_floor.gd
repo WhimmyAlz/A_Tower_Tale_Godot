@@ -51,5 +51,9 @@ func _physics_process(_delta: float) -> void:
 	if $Enemies.get_child_count() == 0 and portal_limiter == 1:
 		spawn_portal()
 		spawn_merchant()
-
-		portal_limiter -= 1
+		
+		if not Global.trait_Inventory.is_empty():
+			var aura_farmer = preload("res://Scenes/Others/Aura Farmer/Aura_farmer.tscn").instantiate()
+			aura_farmer.set_pos(Vector2(750, 0))
+			get_tree().current_scene.get_node("Misc").add_child(aura_farmer)
+		portal_limiter = 0

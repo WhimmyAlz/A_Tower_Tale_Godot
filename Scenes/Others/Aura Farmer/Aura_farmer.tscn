@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b3k8ssidrthpn"]
+
+[ext_resource type="Texture2D" uid="uid://bxot2t6mfvv8m" path="res://Scenes/Others/Aura Farmer/Aura Farmer Idle.png" id="1_1pky2"]
+[ext_resource type="Script" uid="uid://du2e1t3em4ckd" path="res://Scenes/Others/Aura Farmer/aura_farmer.gd" id="1_8h246"]
+[ext_resource type="PackedScene" uid="uid://d2w0x52mu1b5d" path="res://Scenes/Others/dialogue.tscn" id="2_u2ctn"]
+[ext_resource type="Texture2D" uid="uid://g71s4kv5pnwj" path="res://Global/ETC_UI/e_to_interact.png" id="4_j2cjd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2ctn"]
+atlas = ExtResource("1_1pky2")
+region = Rect2(0, 0, 164, 164)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8h246"]
+atlas = ExtResource("1_1pky2")
+region = Rect2(164, 0, 164, 164)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2cjd"]
+atlas = ExtResource("1_1pky2")
+region = Rect2(328, 0, 164, 164)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ehs2i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2ctn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8h246")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2cjd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3wbn4"]
+size = Vector2(197, 586)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2cjd"]
+size = Vector2(174, 583)
+
+[node name="AuraFarmer" type="CharacterBody2D" unique_id=794985354 groups=["portal_despawned"]]
+collision_layer = 4
+script = ExtResource("1_8h246")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1875698924]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_ehs2i")
+autoplay = "default"
+frame_progress = 0.008941081
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1774881469]
+position = Vector2(-68.5, 33)
+shape = SubResource("RectangleShape2D_3wbn4")
+
+[node name="Dialogue" parent="." unique_id=2062575769 instance=ExtResource("2_u2ctn")]
+visible = false
+offset_left = -862.0
+offset_top = -512.5
+offset_right = -862.0
+offset_bottom = -512.5
+
+[node name="BoxContainer" type="BoxContainer" parent="Dialogue" unique_id=1542843858]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 1985.0
+offset_bottom = 385.0
+
+[node name="EToInteract" type="Sprite2D" parent="." unique_id=1479164248]
+visible = false
+texture_filter = 1
+position = Vector2(-85, 83)
+scale = Vector2(2, 2)
+texture = ExtResource("4_j2cjd")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1275591499]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=929009671]
+position = Vector2(-68, 31.5)
+shape = SubResource("RectangleShape2D_j2cjd")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

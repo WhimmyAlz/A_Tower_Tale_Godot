@@ -99,17 +99,18 @@ func on_death():
 	boss_bar.queue_free()
 	if death_rewards == 1:
 		player.gain_xp(randi_range(xp_range[0], xp_range[1]))
-		player.get_parent().set_shop_opened(false)
-		player.add_item("Soul of Darkness", 1, Color.BLACK)
+		player.get_parent().hide_attack_UI(false)
+		player.add_item("Soul of Darkness", 1)
 		player.add_item("Basement Key", 1, Color.PURPLE)
-		player.add_item("Shadow Essence", randi_range(12, 17), Color.RED)
+		player.add_item("Shadow Essence", randi_range(12, 17))
+		player.add_trait()
 		check_class_misc()
 	death_rewards = 0
 	queue_free()
 
 func delete():
 	boss_bar.queue_free()
-	player.get_parent().set_shop_opened(false)
+	player.get_parent().hide_attack_UI(false)
 	queue_free()
 
 func set_level_stats():
@@ -148,17 +149,17 @@ func _physics_process(_delta: float) -> void:
 	if phase == 0 and entered and Input.is_action_just_pressed("interact"):
 		if $Shop.visible:
 			$Shop.visible = false
-			player.get_parent().set_shop_opened(false)
+			player.get_parent().hide_attack_UI(false)
 		else:
 			$Shop.visible = true
-			player.get_parent().set_shop_opened(true)
+			player.get_parent().hide_attack_UI(true)
 			var player_inventory = player.get_parent().get_child(2).get_child(1)
 			if player_inventory.visible == true:
 				player_inventory.toggle_inventory()
 	if phase == 0 and entered and Input.is_action_just_pressed("Escape"):
 		if $Shop.visible:
 			$Shop.visible = false
-			player.get_parent().set_shop_opened(false)
+			player.get_parent().hide_attack_UI(false)
 
 	if phase == 1:
 		if attackt >= 0 and attackt <= 119:

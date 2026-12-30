@@ -262,6 +262,14 @@ func init_floor_mobs_easy(floor_num):
 
 func _physics_process(_delta: float) -> void:
 	if Global.stun_time == 0 and entered and Input.is_action_just_released("interact"):
+		
+		var Misc_child_count = get_tree().current_scene.get_node("Misc").get_child_count()
+		
+		if Misc_child_count > 0:
+			for i in range(Misc_child_count):
+				if get_tree().current_scene.get_node("Misc").get_child(i-1).is_in_group("portal_despawned"):
+					get_tree().current_scene.get_node("Misc").get_child(i-1).queue_free()
+		
 		progress_floor()
 		base_floor.reset_portal_limiter()
 		queue_free()
