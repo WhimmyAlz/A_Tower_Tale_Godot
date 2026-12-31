@@ -66,8 +66,8 @@ func update_trait_description():
 		description += "\"You can't keep me down!\" - You [font_size=12](Probably)[/font_size]\n\nPerks: Your stun time cannot go beyond 0.5s."
 	elif Global.player_trait == "Regenerator":
 		description += "...\n\nPerks:\n+15% flat health regen"
-	elif Global.player_trait == "Gambler":
-		description += "LET IT RIDE.\n\nPerks:\n-8% crit chance\n+45% crit damage"
+	elif Global.player_trait == "Gambler's Fallacy":
+		description += "LET IT RIDE.\n\nPerks: Increases your crit chance each time you use stamina. Resets on crit. \n+10% crit damage"
 	elif Global.player_trait == "Arrogance":
 		description += "...\n\nPerks:\n+15 power\n-5 defense\n-50% stun time"
 	elif Global.player_trait == "Fatigue Maxxing":

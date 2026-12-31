@@ -75,4 +75,3 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		entered = false
 		$EToInteract.visible = false
 		$Dialogue.visible = false
-		player.get_parent().hide_attack_UI()

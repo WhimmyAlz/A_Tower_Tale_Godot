@@ -20,8 +20,8 @@ var player_class := "brawler"
 var class_list = ["brawler", "needle", "reaper", "paladin", "shadow", "deadeye", "lightning"]
 
 var player_trait := "None"
-var trait_list = ["None", "Get up!", "Regenerator", "Gambler", "Arrogance", "Fatigue Maxxing", "Glass Tank"]
-var non_conditional_traits = ["Get up!", "Regenerator", "Gambler", "Arrogance", "Fatigue Maxxing", "Glass Tank"]
+var trait_list = ["None", "Get up!", "Regenerator", "Gambler's Fallacy", "Arrogance", "Fatigue Maxxing", "Glass Tank"]
+var non_conditional_traits = ["Get up!", "Regenerator", "Gambler's Fallacy", "Arrogance", "Fatigue Maxxing", "Glass Tank"]
 
 var player_XP := 0
 
@@ -108,11 +108,11 @@ var has_halo := false
 var Inventory := {}
 var trait_Inventory := {}
 var item_colors := {"Bone Fragment": "white", "Glasses": "coral", "Orange Slime": "lawn_green", "Weapon Parts": "lawn_green", "Shadow Essence": "red", "Essence of Fire": "red", "Soul of Darkness": "black",
-"Basement Key": "purple", "Essence of Regret": "coral", "Trait Stick (Get up!)" : "lawn_green", "Trait Stick (Regenerator)" : "lawn_green", "Trait Stick (Gambler)" : "lawn_green", "Trait Stick (Arrogance)" : "lawn_green",
+"Basement Key": "purple", "Essence of Regret": "coral", "Trait Stick (Get up!)" : "lawn_green", "Trait Stick (Regenerator)" : "lawn_green", "Trait Stick (Gambler's Fallacy)" : "lawn_green", "Trait Stick (Arrogance)" : "lawn_green",
 "Trait Stick (Fatigue Maxxing)" : "lawn_green", "Trait Stick (Glass Tank)" : "lawn_green"}
 
-var item_IDs = {"Bone Fragment" : 0, "Glasses" : 1, "Orange Slime" : 2, "Weapon Parts" : 3, "Shadow Essence" : 4, "Essence of Fire" : 5, "Soul of Darkness" : 6, "Basement Key" : 7, "Essence of Regret" : 8,
-"Trait Stick (Get up!)" : 9, "Trait Stick (Regenerator)" : 10, "Trait Stick (Gambler)" : 11, "Trait Stick (Arrogance)" : 12, "Trait Stick (Fatigue Maxxing)" : 13, "Trait Stick (Glass Tank)" : 14,
+var item_IDs = {"Bone Fragment" : 0, "Glasses" : 1, "Orange Slime" : 2, "Weapon Parts" : 3, "Shadow Essence" : 4, "Essence of Fire" : 5, "Soul of Darkness" : 6, "Basement Key" : 7, "Essence of Regret" : 8, "Trait Stick (Get up!)" : 9,
+"Trait Stick (Regenerator)" : 10, "Trait Stick (Gambler's Fallacy)" : 11, "Trait Stick (Arrogance)" : 12, "Trait Stick (Fatigue Maxxing)" : 13, "Trait Stick (Glass Tank)" : 14,
 }
 
 var enemies_list = ["nerd", "merchant", "skelebone", "sir blob", "undead ranger", "undead warrior", "chomper", "nell", "odon", "gray bird", "shadow hand", "mourning ghoul", "patchworked", "undead rogue"]

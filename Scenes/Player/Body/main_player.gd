@@ -40,14 +40,13 @@ func change_class(cls):
 	$PlayerBody/Class_Actions.set_class_items()
 
 func change_trait(trt):
-	
+	$PlayerBody/Class_Actions.reset_stam_usage()
 	# removes previous trait buff
 	if Global.player_trait == "Regenerator":
 		Global.bonus_health_regen -= 15.0
 
-	elif Global.player_trait == "Gambler":
-		Global.crit_chance_adds += 8
-		Global.crit_damage_adds -= 0.45
+	elif Global.player_trait == "Gambler's Fallacy":
+		Global.crit_damage_adds -= 0.1
 
 	elif Global.player_trait == "Arrogance":
 		Global.bonus_power -= 15
@@ -59,9 +58,8 @@ func change_trait(trt):
 	if trt == "Regenerator":
 		Global.bonus_health_regen += 15.0
 
-	elif Global.player_trait == "Gambler":
-		Global.crit_chance_adds -= 8
-		Global.crit_damage_adds += 0.45
+	elif Global.player_trait == "Gambler's Fallacy":
+		Global.crit_damage_adds += 0.1
 
 	elif Global.player_trait == "Arrogance":
 		Global.bonus_power += 15

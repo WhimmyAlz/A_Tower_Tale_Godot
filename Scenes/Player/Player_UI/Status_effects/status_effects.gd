@@ -48,6 +48,8 @@ var deathmark_tick_delay = 0
 var maxxing_stacks = 0
 var maxxing_tick_delay = 0
 
+var gambler_stacks = 0
+var gambler_tick_delay = 0
 
 var iframes = false
 var iframes_time = 0
@@ -278,6 +280,25 @@ func add_maxxing():
 	else:
 		maxxing_tick_delay = 420
 
+func add_gambler(stacks):
+	if gambler_stacks < 100:
+		gambler_tick_delay = 6000
+		var add_stacks = mini(gambler_stacks + stacks, 100)
+		if add_stacks == 100:
+			Global.crit_chance_adds += 100
+		else:
+			Global.crit_chance_adds += stacks  
+		if gambler_stacks > 0:
+			
+			gambler_stacks = add_stacks
+			update_status_box("Gambler's Fallacy", gambler_stacks, gambler_tick_delay)
+			set_status_font_size("Gambler's Fallacy", 40)
+		else:
+			gambler_stacks = add_stacks
+			init_status_box("Gambler's Fallacy", gambler_stacks, gambler_tick_delay, Color.WHITE)
+	else:
+		gambler_tick_delay = 6000
+
 
 func iframes_effect():
 	if iframes:
@@ -391,6 +412,20 @@ func maxxing_effects():
 	elif maxxing_tick_delay > 0:
 		maxxing_tick_delay -= 1
 
+func gambler_effects():
+	update_status_box("Gambler's Fallacy", gambler_stacks, gambler_tick_delay)
+	if gambler_stacks >= 1 and gambler_tick_delay == 0:
+		Global.crit_chance_adds -= gambler_stacks
+		gambler_stacks = 0
+	elif gambler_tick_delay > 0:
+		gambler_tick_delay -= 1
+
+func reset_gambler():
+	Global.crit_chance_adds -= gambler_stacks
+	gambler_stacks = 0
+	gambler_tick_delay = 0
+	update_status_box("Gambler's Fallacy", gambler_stacks, gambler_tick_delay)
+
 func halo_effect():
 	if halo_time > 0:
 		player.velocity.y = -500
@@ -416,6 +451,7 @@ func _physics_process(_delta: float) -> void:
 	bleed_effects()
 	deathmark_effects()
 	maxxing_effects()
+	gambler_effects()
 
 func shock_time_calc():
 	var shock_current = shock_stacks

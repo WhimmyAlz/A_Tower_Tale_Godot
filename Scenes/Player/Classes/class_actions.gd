@@ -140,16 +140,21 @@ func hat_animations():
 
 	hat.play("hat_%s" % hat_mode)
 
+func reset_stam_usage():
+	stam_usage = 0
 
 func _ready() -> void:
 	set_class_items()
 
 func _physics_process(_delta: float) -> void:
-	
 	if Global.player_trait == "Fatigue Maxxing":
 		if stam_usage >= 50:
 			$"../../Non Attached UI Elements/Status_effects".add_maxxing()
 			stam_usage -= 50
+	if Global.player_trait == "Gambler's Fallacy":
+		if stam_usage >= 10:
+			$"../../Non Attached UI Elements/Status_effects".add_gambler(int(stam_usage/10))
+			stam_usage -= int(stam_usage/10) * 10
 	
 	hat_animations()
 	attack_1()

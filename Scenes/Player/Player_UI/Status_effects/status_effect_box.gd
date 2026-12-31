@@ -36,6 +36,8 @@ func set_description():
 		description = "Attacks phase through you."
 	elif status == "Fatigue Maxxing":
 		description = "Gives you 2 power per stack."
+	elif status == "Gambler's Fallacy":
+		description = "Gives you 1% crit chance per stack."
 	$description/RichTextLabel.text = description
 
 func set_status(txt):

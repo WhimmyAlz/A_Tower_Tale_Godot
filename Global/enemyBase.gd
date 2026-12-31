@@ -159,6 +159,8 @@ func take_damage(dmg, defense_pen, crit_chance = Global.crit_chance, color = Col
 		on_death()
 
 	if crit:
+		if Global.player_trait == "Gambler's Fallacy":
+			player.get_status_effect().reset_gambler()
 		return(true)
 
 func check_death_misc():
