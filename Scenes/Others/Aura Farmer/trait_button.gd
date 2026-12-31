@@ -7,5 +7,6 @@ func set_button_text(val):
 
 func _on_pressed() -> void:
 	player.get_parent().change_trait(text)
-	player.remove_trait(text)
+	if text != "None":
+		player.remove_trait(text)
 	get_parent().get_parent()._on_button_1_pressed()

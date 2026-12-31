@@ -81,7 +81,7 @@ offset_right = -754.0
 offset_bottom = 13.0
 scale = Vector2(3, 3)
 texture_normal = ExtResource("3_mtvan")
-texture_pressed = ExtResource("3_mtvan")
+texture_pressed = ExtResource("4_1m8au")
 texture_hover = ExtResource("4_1m8au")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Buttons/start_button" unique_id=244263126]

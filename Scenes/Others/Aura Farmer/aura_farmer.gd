@@ -25,9 +25,9 @@ func _physics_process(_delta: float) -> void:
 			$Dialogue.visible = true
 			player.get_parent().hide_attack_UI(false)
 		action_id = ""
-		for i in range($Dialogue/BoxContainer.get_child_count()):
-			$Dialogue/BoxContainer.get_child(i).queue_free()
-		$Dialogue/BoxContainer.visible = false
+		for i in range($Dialogue/FlowContainer.get_child_count()):
+			$Dialogue/FlowContainer.get_child(i).queue_free()
+		$Dialogue/FlowContainer.visible = false
 		$Dialogue.update_texts("...", ["YO PLS HELP!!", "Who is u lil bro?", "ur helmet looks uncomfortable."])
 	
 	velocity.y += 25
@@ -39,17 +39,17 @@ func action(val):
 			$Dialogue.update_texts("Trait help huh?", ["yea"])
 			action_id = "trait help"
 		elif action_id == "trait help":
-			if not Global.trait_Inventory.is_empty():
-				$Dialogue.update_texts("", ["Nevermind..."])
-				action_id = "trait helping"
-				$Dialogue/BoxContainer.visible = true
-				for i in range(len(Global.trait_Inventory)):
+			$Dialogue.update_texts("", ["Nevermind..."])
+			action_id = "trait helping"
+			$Dialogue/FlowContainer.visible = true
+			var buttonNone = preload("res://Scenes/Others/Aura Farmer/trait_button.tscn").instantiate()
+			buttonNone.set_button_text("None")
+			$Dialogue/FlowContainer.add_child(buttonNone)
+			for i in range(len(Global.trait_Inventory)):
+				if Global.trait_Inventory.keys()[i] != Global.player_trait:
 					var button = preload("res://Scenes/Others/Aura Farmer/trait_button.tscn").instantiate()
 					button.set_button_text(Global.trait_Inventory.keys()[i])
-					$Dialogue/BoxContainer.add_child(button)
-			else:
-				$Dialogue.update_texts("You don't have any trait sticks.", ["Oh oops."])
-				action_id = "..."
+					$Dialogue/FlowContainer.add_child(button)
 		elif action_id == "damn.." or action_id == "..." or action_id == "trait helping":
 			_on_area_2d_body_exited(player)
 			$EToInteract.visible = true

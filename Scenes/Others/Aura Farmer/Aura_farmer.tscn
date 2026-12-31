@@ -56,14 +56,12 @@ position = Vector2(-68.5, 33)
 shape = SubResource("RectangleShape2D_3wbn4")
 
 [node name="Dialogue" parent="." unique_id=2062575769 instance=ExtResource("2_u2ctn")]
-visible = false
 offset_left = -862.0
 offset_top = -512.5
 offset_right = -862.0
 offset_bottom = -512.5
 
-[node name="BoxContainer" type="BoxContainer" parent="Dialogue" unique_id=1542843858]
-visible = false
+[node name="FlowContainer" type="FlowContainer" parent="Dialogue" unique_id=1177154571]
 layout_mode = 0
 offset_left = 15.0
 offset_top = 15.0
