@@ -121,7 +121,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="right" type="TextureButton" parent="Buttons/difficulty" unique_id=844147213]
-visible = false
 texture_filter = 1
 offset_left = 67.99999
 offset_top = -16.571438

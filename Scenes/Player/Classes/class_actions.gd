@@ -152,9 +152,9 @@ func _physics_process(_delta: float) -> void:
 			$"../../Non Attached UI Elements/Status_effects".add_maxxing()
 			stam_usage -= 50
 	if Global.player_trait == "Gambler's Fallacy":
-		if stam_usage >= 10:
-			$"../../Non Attached UI Elements/Status_effects".add_gambler(int(stam_usage/10))
-			stam_usage -= int(stam_usage/10) * 10
+		if stam_usage >= 20:
+			$"../../Non Attached UI Elements/Status_effects".add_gambler(int(stam_usage/20))
+			stam_usage -= int(stam_usage/20) * 20
 	
 	hat_animations()
 	attack_1()

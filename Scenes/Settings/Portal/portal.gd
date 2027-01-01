@@ -17,6 +17,8 @@ var preload_mourning_ghoul = preload("res://Scenes/Bosses/Mourning Ghoul/Mournin
 var preload_patchworked = preload("res://Scenes/Mobs/patchworked/patchworked.tscn")
 var preload_undead_rogue = preload("res://Scenes/Mobs/undead_rogue/undead_rogue.tscn")
 
+static var endless_avaliable_mobs = 2
+static var min_max_enemies = [1, 2]
 
 func set_pos(vector2):
 	position = vector2
@@ -39,6 +41,8 @@ func progress_floor():
 		init_floor_mobs_easy(Global.floors)
 	elif Global.difficulty == "normal":
 		init_floor_mobs_normal(Global.floors)
+	elif Global.difficulty == "endless":
+		init_floor_mobs_endless(Global.floors)
 
 func spawn_skeleton(pos, level):
 	var skelebone = preload_skelebone.instantiate()
@@ -118,6 +122,87 @@ func spawn_undead_rogue(pos, level):
 	undead_rogue.Level = level
 	base_floor.add_enemy(undead_rogue)
 
+
+func spawn(enemy, level):
+	if enemy == "nerd":
+		spawn_enemy(preload_nerd, level)
+	elif enemy == "skelebone":
+		spawn_enemy(preload_skelebone, level)
+	elif enemy == "sir_blob":
+		spawn_enemy(preload_sir_blob, level)
+	elif enemy == "undead_ranger":
+		spawn_enemy(preload_undead_ranger, level)
+	elif enemy == "undead_warrior":
+		spawn_enemy(preload_undead_warrior, level)
+	elif enemy == "chomper":
+		spawn_enemy(preload_chomper, level)
+	elif enemy == "odon":
+		spawn_enemy(preload_odon, level)
+	elif enemy == "nell":
+		spawn_enemy(preload_nell, level)
+	elif enemy == "gray_bird":
+		spawn_enemy(preload_gray_bird, level)
+	elif enemy == "shadow_hand":
+		spawn_enemy(preload_shadow_hand, level)
+	elif enemy == "mourning_ghoul":
+		spawn_enemy(preload_mourning_ghoul, level)
+	elif enemy == "patchworked":
+		spawn_enemy(preload_patchworked, level)
+	elif enemy == "undead_rogue":
+		spawn_enemy(preload_undead_rogue, level)
+
+func spawn_enemy(enemy_preload, lvl):
+	var enemy = enemy_preload.instantiate()
+	enemy.set_pos(Vector2(randi_range(-700, 700), 0))
+	enemy.Level = int(lvl)
+	get_tree().current_scene.get_node("Enemies").add_child(enemy)
+
+func floor_num_ors(floor_num, list):
+	for i in range(len(list)):
+		if floor_num == list[i]:
+			return(true)
+	return(false)
+
+func init_floor_mobs_endless(floor_num):
+	var est_power = 225 * (1 + pow(floor_num * 0.25, 2))
+	
+	if floor_num_ors(floor_num, [3, 5, 7, 11, 12, 14, 17]):
+		endless_avaliable_mobs += 1
+	if floor_num == 6:
+		min_max_enemies = [2, 3]
+	if floor_num == 12:
+		min_max_enemies = [3, 4]
+	if floor_num == 18:
+		min_max_enemies = [3, 5]
+	if floor_num == 25:
+		min_max_enemies = [3, 6]
+	
+	var target_mobs = randi_range(min_max_enemies[0], min_max_enemies[1])
+	
+	if target_mobs == 1:
+		est_power /= 1.33
+	
+	var mob_list = ["nerd", "skelebone", "undead_ranger", "undead_warrior", "chomper", "gray_bird", "shadow_hand", "patchworked", "undead_rogue"]
+	var mob_dict = {"nerd" : [60, 22], "skelebone" : [80, 16], "undead_ranger" : [95, 18], "undead_warrior" : [105, 25], "chomper" : [140, 30],
+	"gray_bird" : [120, 24], "shadow_hand" : [120, 24], "patchworked" : [350, 50], "undead_rogue" : [180, 35]}
+	
+	var target_mob_power = est_power/target_mobs
+	
+	var picked_mobs = []
+	var picked_levels = []
+	
+	for i in range(target_mobs):
+		picked_mobs.append(mob_list[randi_range(0, endless_avaliable_mobs-1)])
+	
+	for i in range(target_mobs):
+		var level_range = [
+		roundi((0.75 * target_mob_power - mob_dict[picked_mobs[i]][0])/mob_dict[picked_mobs[i]][1]),
+		roundi((1.25 * target_mob_power - mob_dict[picked_mobs[i]][0])/mob_dict[picked_mobs[i]][1])]
+
+		picked_levels.append(randi_range(level_range[0], level_range[1]))
+	
+	for i in range(target_mobs):
+		spawn(picked_mobs[i], maxi(picked_levels[i], 0))
 
 func init_floor_mobs_normal(floor_num):
 	if floor_num == 1:

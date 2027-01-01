@@ -67,13 +67,17 @@ func update_trait_description():
 	elif Global.player_trait == "Regenerator":
 		description += "...\n\nPerks:\n+15% flat health regen"
 	elif Global.player_trait == "Gambler's Fallacy":
-		description += "LET IT RIDE.\n\nPerks: Increases your crit chance each time you use stamina. Resets on crit. \n+10% crit damage"
+		description += "LET IT RIDE.\n\nPerks: Increases your crit chance by 1% each time you use 20 stamina. Resets on crit."
 	elif Global.player_trait == "Arrogance":
 		description += "...\n\nPerks:\n+15 power\n-5 defense\n-50% stun time"
 	elif Global.player_trait == "Fatigue Maxxing":
 		description += "max max max max max\n\nPerks: +2 power for 7s each time you spend 50 stamina. Maxes out at 15 stacks."
 	elif Global.player_trait == "Glass Tank":
 		description += "...\n\nPerks: +5 max health for every defense point below 20"
+	elif Global.player_trait == "Sturdy Body":
+		description += "...\n\nPerks:\n+8 power\n+4 defense\n+25 max health\n-4 agility"
+	elif Global.player_trait == "Smart Mind":
+		description += "...\n\nPerks:\n+12 intelelct\n+4 defense penetration\n+4 crit chance"
 	$Trait/Trait_label.text = description
 
 func _ready() -> void:

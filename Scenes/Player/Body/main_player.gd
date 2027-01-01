@@ -45,26 +45,44 @@ func change_trait(trt):
 	if Global.player_trait == "Regenerator":
 		Global.bonus_health_regen -= 15.0
 
-	elif Global.player_trait == "Gambler's Fallacy":
-		Global.crit_damage_adds -= 0.1
-
 	elif Global.player_trait == "Arrogance":
 		Global.bonus_power -= 15
 		Global.bonus_defense += 5
 
+	elif Global.player_trait == "Glass Tank":
+		Global.max_health_adds -= maxi(0, (20 - Global.defense) * 5)
+
+	elif Global.player_trait == "Sturdy Body":
+		Global.max_health_adds -= 25
+		Global.bonus_power -= 8
+		Global.bonus_defense -= 4
+		Global.bonus_agility += 4
+
+	elif Global.player_trait == "Smart Mind":
+		Global.bonus_intellect -= 12
+		Global.crit_chance_adds -= 4
+		Global.defense_penetration_adds -= 4
+
 	Global.player_trait = trt
-	
+
 	# adds new trait buff
 	if trt == "Regenerator":
 		Global.bonus_health_regen += 15.0
-
-	elif Global.player_trait == "Gambler's Fallacy":
-		Global.crit_damage_adds += 0.1
 
 	elif Global.player_trait == "Arrogance":
 		Global.bonus_power += 15
 		Global.bonus_defense -= 5
 
+	elif Global.player_trait == "Sturdy Body":
+		Global.max_health_adds += 25
+		Global.bonus_power += 8
+		Global.bonus_defense += 4
+		Global.bonus_agility -= 4
+
+	elif Global.player_trait == "Smart Mind":
+		Global.bonus_intellect += 12
+		Global.crit_chance_adds += 4
+		Global.defense_penetration_adds += 4
 
 	$"Non Attached UI Elements/Inventory".update_trait_description()
 
